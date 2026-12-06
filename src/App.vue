@@ -97,7 +97,6 @@
 
           <div class="category-summary">
 
-            <!-- JUNIOR EVENTS -->
             <div class="category-card">
               <div class="category-card-heading">
                 <span class="category-icon">🏸</span>
@@ -127,7 +126,6 @@
               </div>
             </div>
 
-            <!-- SENIOR EVENTS -->
             <div class="category-card">
               <div class="category-card-heading">
                 <span class="category-icon">🏆</span>
@@ -189,31 +187,12 @@
               <h3>GAME & MATCH RULES</h3>
 
               <ul class="rules-list">
-                <li>
-                  <span>✓</span>
-                  Mavis 350 shuttlecocks will be used.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Umpire's and management's decision will be final.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Match format: 15 points, best of 3, with extension up to 21.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  All participants must carry valid age proof.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Walkover will be given if the player fails to report within
-                  30 minutes after match announcement.
-                </li>
+                <li><span>✓</span> Mavis 350 shuttlecocks will be used.</li>
+                <li><span>✓</span> Umpire's and management's decision will be final.</li>
+                <li><span>✓</span> Match format: 15 points, best of 3, with extension up to 21.</li>
+                <li><span>✓</span> All participants must carry valid age proof.</li>
+                <li><span>✓</span> Walkover will be given if the player fails to report within 30 minutes after match
+                  announcement.</li>
               </ul>
             </article>
 
@@ -221,37 +200,16 @@
               <h3>PARTICIPATION & PAYMENT</h3>
 
               <ul class="rules-list">
-                <li>
-                  <span>✓</span>
-                  Minimum 12+ confirmed entries required for 30% declared
-                  cash prize.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Following age criteria is mandatory.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Only ONLINE / UPI payments will be accepted.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Spot entries and cash payments are NOT ALLOWED.
-                </li>
-
-                <li>
-                  <span>✓</span>
-                  Only paid entries will be considered in the draw.
-                </li>
+                <li><span>✓</span> Minimum 12+ confirmed entries required for 30% declared cash prize.</li>
+                <li><span>✓</span> Following age criteria is mandatory.</li>
+                <li><span>✓</span> Only ONLINE / UPI payments will be accepted.</li>
+                <li><span>✓</span> Spot entries and cash payments are NOT ALLOWED.</li>
+                <li><span>✓</span> Only paid entries will be considered in the draw.</li>
               </ul>
             </article>
 
           </div>
 
-          <!-- DOUBLES AGE RULES -->
           <div class="doubles-rules">
             <div class="doubles-rules-heading">
               <span class="section-kicker">JUNIOR TOURNAMENT</span>
@@ -305,9 +263,7 @@
         <div class="section-heading register-heading">
           <div>
             <h2>PLAYER <span>REGISTRATION</span></h2>
-            <p>
-              Fill in your details and complete payment to submit your entry.
-            </p>
+            <p>Fill in your details and complete payment to submit your entry.</p>
           </div>
 
           <div class="date-chip">
@@ -328,7 +284,8 @@
 
             <label>
               Mobile number *
-              <input v-model.trim="form.mobile" required inputmode="numeric" pattern="[0-9+ -]{10,15}"
+              <input v-model.trim="form.mobile" type="tel" required inputmode="numeric" maxlength="10"
+                pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit Indian mobile number"
                 placeholder="10-digit mobile number" />
             </label>
 
@@ -421,13 +378,39 @@
 
             <label v-if="form.format === 'Doubles'">
               Partner name *
-              <input v-model.trim="form.partnerName" required placeholder="Partner's full name" />
+              <input v-model.trim="form.partnerName" required maxlength="80" placeholder="Partner's full name" />
             </label>
 
             <label v-if="form.format === 'Doubles'">
               Partner mobile
-              <input v-model.trim="form.partnerMobile" inputmode="numeric" placeholder="Partner's mobile number" />
+              <input v-model.trim="form.partnerMobile" type="tel" inputmode="numeric" maxlength="10"
+                pattern="[6-9][0-9]{9}" placeholder="Partner's 10-digit mobile" />
             </label>
+          </div>
+
+          <!-- LIVE VALIDATION FEEDBACK -->
+          <div v-if="form.category" class="fee-validation-panel">
+            <p v-if="expectedFormat">
+              Selected event requires:
+              <strong>{{ expectedFormat }}</strong>
+            </p>
+
+            <p v-if="expectedFormat">
+              Correct entry fee:
+              <strong>₹{{ expectedAmount }}</strong>
+            </p>
+
+            <p v-if="formatMismatch" class="validation-error">
+              ⚠ This event is a {{ expectedFormat }} event. Please select {{ expectedFormat }} as the playing format.
+            </p>
+
+            <p v-else-if="form.format && expectedFormat" class="validation-success">
+              ✓ Event and playing format match.
+            </p>
+
+            <p v-if="amountMismatch" class="validation-error">
+              ⚠ The correct fee for this event is ₹{{ expectedAmount }}. Please enter the exact amount.
+            </p>
           </div>
 
           <div class="form-section-title">03 · PAYMENT</div>
@@ -437,9 +420,7 @@
             <div class="payment-copy">
               <h3>SCAN & PAY</h3>
 
-              <p>
-                Scan this QR code using Google Pay, PhonePe or any UPI app.
-              </p>
+              <p>Scan this QR code using Google Pay, PhonePe or any UPI app.</p>
 
               <img class="qr-image" :src="publicBase + config.qrImage" alt="UPI payment QR code" />
 
@@ -457,8 +438,13 @@
             <div class="payment-fields">
               <label>
                 Amount paid (₹) *
-                <input v-model.number="form.amount" type="number" min="1" required placeholder="Enter amount paid" />
+                <input v-model.number="form.amount" type="number" min="1" step="1" required
+                  placeholder="Enter exact amount paid" />
               </label>
+
+              <p v-if="expectedAmount" class="expected-fee">
+                Expected amount: <strong>₹{{ expectedAmount }}</strong>
+              </p>
 
               <label>
                 Payment screenshot *
@@ -476,8 +462,7 @@
 
           <label class="consent">
             <input v-model="form.consent" type="checkbox" required />
-            I confirm my details are correct. My entry is subject to payment
-            verification.
+            I confirm my details are correct. My entry is subject to payment verification.
           </label>
 
           <p v-if="message" class="form-message" :class="messageType">
@@ -518,7 +503,6 @@
 
           <div class="contact-grid">
 
-            <!-- CONTACT PERSONS -->
             <div class="contact-card">
               <div class="contact-card-title">
                 <span class="contact-icon">☎</span>
@@ -552,7 +536,6 @@
               </a>
             </div>
 
-            <!-- EVENT INFORMATION -->
             <div class="contact-card event-info-card">
 
               <div class="contact-card-title">
@@ -583,7 +566,6 @@
                 <div>
                   <small>EVENT TIMINGS</small>
                   <strong>{{ config.eventTimings }}</strong>
-
                 </div>
               </div>
 
@@ -651,9 +633,7 @@
           <small>HEER & AYUSHMAN 2026</small>
         </div>
 
-        <button @click="chatOpen = false" aria-label="Close chatbot">
-          ×
-        </button>
+        <button @click="chatOpen = false" aria-label="Close chatbot">×</button>
       </div>
 
       <div class="chat-messages">
@@ -675,7 +655,6 @@
 
       <form class="chat-input" @submit.prevent="sendChat">
         <input v-model.trim="chatInput" placeholder="Type your question..." aria-label="Type your question" />
-
         <button type="submit">➤</button>
       </form>
 
@@ -695,10 +674,9 @@ export default {
     return {
       categories,
       config: tournamentConfig,
+
       juniorSinglesAges: ["U9", "U11", "U13", "U15", "U17", "U19"],
-
       juniorDoublesAges: ["U13", "U15", "U17", "U19"],
-
       openEvents: ["MS", "WS", "MD", "WD", "XD"],
 
       form: {
@@ -737,67 +715,369 @@ export default {
         "Contact"
       ]
     };
-
   },
+
   computed: {
     publicBase() {
-      return process.env.BASE_URL;
+      return process.env.BASE_URL || "/";
     },
 
     whatsappUrl() {
       return `https://wa.me/${this.config.whatsappNumber}?text=${encodeURIComponent(
         "Hi, I have a query about the HEER & AYUSHMAN Badminton Tournament on 19–20 December 2026."
       )}`;
+    },
+
+    // Calculate the player's age on the first day of the tournament.
+    playerAgeOnTournamentDate() {
+      if (!this.form.dob) return null;
+
+      const [year, month, day] = this.form.dob.split("-").map(Number);
+
+      if (!year || !month || !day) return null;
+
+      const tournamentDate = new Date(2026, 11, 19);
+      let age = tournamentDate.getFullYear() - year;
+
+      const birthdayThisYear = new Date(
+        tournamentDate.getFullYear(),
+        month - 1,
+        day
+      );
+
+      if (birthdayThisYear > tournamentDate) {
+        age--;
+      }
+
+      return age;
+    },
+
+    // Determine required format from selected category.
+    expectedFormat() {
+      return this.getCategoryFormat(this.form.category);
+    },
+
+    // Calculate fee from the selected category.
+    expectedAmount() {
+      if (this.expectedFormat === "Singles") {
+        return Number(this.config.fees.singles);
+      }
+
+      if (this.expectedFormat === "Doubles") {
+        return Number(this.config.fees.doubles);
+      }
+
+      return 0;
+    },
+
+    formatMismatch() {
+      return Boolean(
+        this.form.category &&
+        this.form.format &&
+        this.expectedFormat &&
+        this.form.format !== this.expectedFormat
+      );
+    },
+
+    amountMismatch() {
+      if (
+        !this.form.category ||
+        !this.expectedAmount ||
+        this.form.amount === ""
+      ) {
+        return false;
+      }
+
+      return Number(this.form.amount) !== this.expectedAmount;
     }
   },
 
   methods: {
+    showError(message) {
+      this.message = message;
+      this.messageType = "error";
+    },
+
+    getCategoryFormat(category) {
+      const value = String(category || "").toLowerCase();
+
+      if (!value) return "";
+
+      if (
+        value.includes("doubles") ||
+        value.includes("(men's doubles)") ||
+        value.includes("(women's doubles)") ||
+        value.includes("(mixed doubles")
+      ) {
+        return "Doubles";
+      }
+
+      if (
+        value.includes("singles") ||
+        value.includes("(men's singles)") ||
+        value.includes("(women's singles)")
+      ) {
+        return "Singles";
+      }
+
+      return "";
+    },
+
+    // Validate player's age and gender against the selected event.
+    validateAgeEligibility() {
+      const category = String(this.form.category || "").toLowerCase();
+      const gender = String(this.form.gender || "").toLowerCase().trim();
+      const age = this.playerAgeOnTournamentDate;
+
+      if (age === null) {
+        this.showError("Please select a valid date of birth.");
+        return false;
+      }
+
+      // Junior age categories: U9, U11, U13, U15, U17 and U19.
+      const juniorMatch = category.match(/\bu(9|11|13|15|17|19)\b/i);
+
+      if (juniorMatch) {
+        const maximumAge = Number(juniorMatch[1]);
+
+        // U19 means the player must be younger than 19
+        // on 19 December 2026.
+        if (age >= maximumAge) {
+          this.showError(
+            `Age eligibility error! Your age on 19 December 2026 is ${age}. You are not eligible for U${maximumAge}. Please select the correct age category.`
+          );
+          return false;
+        }
+      }
+
+      // 30+ category.
+      if (category.includes("30+") && age < 30) {
+        this.showError(
+          `You must be at least 30 years old on 19 December 2026 to participate in the 30+ category. Your age will be ${age}.`
+        );
+        return false;
+      }
+
+      // 40+ category.
+      if (category.includes("40+") && age < 40) {
+        this.showError(
+          `You must be at least 40 years old on 19 December 2026 to participate in the 40+ category. Your age will be ${age}.`
+        );
+        return false;
+      }
+
+      // Boys and men's events require Male.
+      const isMaleEvent =
+        category.includes("boys singles") ||
+        category.includes("men's singles") ||
+        category.includes("men's doubles");
+
+      if (isMaleEvent && gender !== "male") {
+        this.showError(
+          "This event is for male players. Please select the correct gender or category."
+        );
+        return false;
+      }
+
+      // Girls and women's events require Female.
+      const isFemaleEvent =
+        category.includes("girls singles") ||
+        category.includes("women's singles") ||
+        category.includes("women's doubles");
+
+      if (isFemaleEvent && gender !== "female") {
+        this.showError(
+          "This event is for female players. Please select the correct gender or category."
+        );
+        return false;
+      }
+
+      return true;
+    },
+
+    validateRegistration() {
+      const categoryFormat = this.getCategoryFormat(this.form.category);
+
+      if (!this.form.playerName.trim()) {
+        this.showError("Please enter the player's full name.");
+        return false;
+      }
+
+      if (!/^[6-9][0-9]{9}$/.test(this.form.mobile.trim())) {
+        this.showError("Please enter a valid 10-digit Indian mobile number.");
+        return false;
+      }
+
+      if (!this.form.dob) {
+        this.showError("Please select the player's date of birth.");
+        return false;
+      }
+
+      if (new Date(this.form.dob + "T00:00:00") > new Date()) {
+        this.showError("Date of birth cannot be in the future.");
+        return false;
+      }
+
+      if (!this.form.gender) {
+        this.showError("Please select the player's gender.");
+        return false;
+      }
+
+      if (!this.form.city.trim()) {
+        this.showError("Please enter the player's city.");
+        return false;
+      }
+
+      if (!this.form.category) {
+        this.showError("Please select a tournament event.");
+        return false;
+      }
+
+      if (!categoryFormat) {
+        this.showError(
+          "Unable to identify the selected event format. Please select a valid category."
+        );
+        return false;
+      }
+
+      // Check age and gender eligibility.
+      if (!this.validateAgeEligibility()) {
+        return false;
+      }
+
+      if (!this.form.format) {
+        this.showError("Please select Singles or Doubles playing format.");
+        return false;
+      }
+
+      // Prevent Singles event + Doubles format, and vice versa.
+      if (this.form.format !== categoryFormat) {
+        this.showError(
+          `Invalid playing format! The selected event is ${categoryFormat}. Please select ${categoryFormat}.`
+        );
+        return false;
+      }
+
+      if (
+        this.form.format === "Doubles" &&
+        !this.form.partnerName.trim()
+      ) {
+        this.showError("Please enter your doubles partner's name.");
+        return false;
+      }
+
+      if (
+        this.form.format === "Doubles" &&
+        this.form.partnerMobile.trim() &&
+        !/^[6-9][0-9]{9}$/.test(this.form.partnerMobile.trim())
+      ) {
+        this.showError(
+          "Please enter a valid 10-digit partner mobile number, or leave it blank."
+        );
+        return false;
+      }
+
+      // Verify exact entry fee.
+      const enteredAmount = Number(this.form.amount);
+
+      if (
+        !Number.isFinite(enteredAmount) ||
+        enteredAmount !== this.expectedAmount
+      ) {
+        this.showError(
+          `Incorrect payment amount! The correct ${categoryFormat} entry fee is ₹${this.expectedAmount}. Please enter the exact amount.`
+        );
+        return false;
+      }
+
+      if (!this.paymentFile) {
+        this.showError("Please upload your payment screenshot.");
+        return false;
+      }
+
+      if (!this.form.consent) {
+        this.showError("Please confirm your details before submitting.");
+        return false;
+      }
+
+      return true;
+    },
+
     onFileChange(event) {
       const file = event.target.files && event.target.files[0];
 
       this.paymentFile = file || null;
       this.fileName = file ? file.name : "";
 
-      if (file && file.size > 4 * 1024 * 1024) {
-        this.message = "Please upload a payment screenshot smaller than 4 MB.";
-        this.messageType = "error";
+      if (!file) {
+        this.message = "";
+        this.messageType = "";
+        return;
+      }
+
+      const allowedTypes = [
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "application/pdf"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        this.showError(
+          "Invalid file type. Please upload JPG, PNG, WEBP or PDF."
+        );
+
         this.paymentFile = null;
         this.fileName = "";
         event.target.value = "";
-      } else {
-        this.message = "";
-        this.messageType = "";
+        return;
       }
+
+      if (file.size > 4 * 1024 * 1024) {
+        this.showError(
+          "Please upload a payment screenshot smaller than 4 MB."
+        );
+
+        this.paymentFile = null;
+        this.fileName = "";
+        event.target.value = "";
+        return;
+      }
+
+      this.message = "";
+      this.messageType = "";
     },
 
     async submitRegistration() {
+      this.message = "";
+      this.messageType = "";
+
+      // Validate all fields before submission.
+      if (!this.validateRegistration()) {
+        return;
+      }
+
       if (!this.config.googleAppsScriptUrl) {
-        this.message =
-          "Registration is not connected yet. Please contact the organiser.";
-        this.messageType = "error";
-        return;
-      }
-
-      if (!this.paymentFile) {
-        this.message = "Please upload your payment screenshot.";
-        this.messageType = "error";
-        return;
-      }
-
-      if (this.form.format === "Doubles" && !this.form.partnerName.trim()) {
-        this.message = "Please enter your doubles partner's name.";
-        this.messageType = "error";
+        this.showError(
+          "Registration is not connected yet. Please contact the organiser."
+        );
         return;
       }
 
       this.submitting = true;
-      this.message = "";
 
       try {
         const base64 = await this.fileToBase64(this.paymentFile);
 
+        // Recalculate fee instead of trusting manually entered amount.
+        const verifiedAmount = this.expectedAmount;
+
         const payload = {
           ...this.form,
+          amount: verifiedAmount,
+          expectedFormat: this.expectedFormat,
+          expectedAmount: verifiedAmount,
+          playerAgeOnTournamentDate: this.playerAgeOnTournamentDate,
           tournament: this.config.name,
           tournamentDates: this.config.dates,
           paymentFileName: this.paymentFile.name,
@@ -834,15 +1114,16 @@ export default {
 
         this.message =
           "Your registration has been sent for processing. The organiser will verify your payment and confirm your entry.";
+
         this.messageType = "success";
 
         this.resetRegistrationForm();
       } catch (error) {
         console.error("Registration error:", error);
 
-        this.message =
-          "We could not prepare your registration. Please try again or contact the organiser on WhatsApp.";
-        this.messageType = "error";
+        this.showError(
+          "We could not prepare your registration. Please try again or contact the organiser on WhatsApp."
+        );
       } finally {
         this.submitting = false;
       }
