@@ -16,9 +16,8 @@
     </header>
 
     <main>
-      <section id="home" class="hero hero-fullscreen">
-        <img :src="publicBase + 'images/heer-ayushman-hero.png'" class="hero-background"
-          alt="Animated badminton boy and girl playing in a stadium" />
+      <section id="home" class="hero hero-fullscreen"><img :src="publicBase + 'images/heer-ayushman-hero.png'"
+          class="hero-background" alt="Animated badminton boy and girl playing in a stadium" />
 
         <div class="hero-overlay"></div>
 
@@ -392,10 +391,9 @@ export default {
       ]
     };
   },
-
   computed: {
     publicBase() {
-      return process.env.BASE_URL || "/";
+      return process.env.BASE_URL;
     },
 
     whatsappUrl() {
