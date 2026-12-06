@@ -158,7 +158,7 @@
               Category *
               <select v-model="form.category" required>
                 <option value="" disabled>Select category</option>
-                <option v-for="category in categories" :key="category">
+                <option v-for="category in categories" :key="category" :value="category">
                   {{ category }}
                 </option>
               </select>
@@ -190,7 +190,9 @@
             <div class="payment-copy">
               <h3>SCAN & PAY</h3>
 
-              <p>Scan this QR code using Google Pay, PhonePe or any UPI app.</p>
+              <p>
+                Scan this QR code using Google Pay, PhonePe or any UPI app.
+              </p>
 
               <img class="qr-image" :src="publicBase + config.qrImage" alt="Dipu Gaikwad UPI payment QR code" />
 
@@ -218,7 +220,9 @@
                 <small>JPG, PNG, WEBP or PDF · Maximum 4 MB</small>
               </label>
 
-              <p v-if="fileName" class="file-picked">✓ {{ fileName }}</p>
+              <p v-if="fileName" class="file-picked">
+                ✓ {{ fileName }}
+              </p>
             </div>
           </div>
 
@@ -245,7 +249,9 @@
           <div>
             <div class="section-kicker">NEED HELP?</div>
             <h2>LET'S PLAY <span>TOGETHER.</span></h2>
-            <p>Questions about registration or payment? Message the organisers.</p>
+            <p>
+              Questions about registration or payment? Message the organisers.
+            </p>
           </div>
 
           <div class="contact-card">
@@ -295,7 +301,8 @@
         <span>◔</span><b>WhatsApp</b>
       </a>
 
-      <button class="float-btn chatbot-launch" @click="chatOpen = !chatOpen" aria-label="Open tournament chatbot">
+      <button class="float-btn chatbot-launch" type="button" @click="chatOpen = !chatOpen"
+        aria-label="Open tournament chatbot">
         <span>✦</span><b>Ask us</b>
       </button>
     </div>
@@ -307,7 +314,9 @@
           <small>HEER & AYUSHMAN 2026</small>
         </div>
 
-        <button @click="chatOpen = false" aria-label="Close chatbot">×</button>
+        <button type="button" @click="chatOpen = false" aria-label="Close chatbot">
+          ×
+        </button>
       </div>
 
       <div class="chat-messages">
@@ -322,14 +331,14 @@
       </div>
 
       <div class="chat-quick">
-        <button v-for="q in quickQuestions" :key="q" @click="askQuestion(q)">
+        <button v-for="q in quickQuestions" :key="q" type="button" @click="askQuestion(q)">
           {{ q }}
         </button>
       </div>
 
       <form class="chat-input" @submit.prevent="sendChat">
         <input v-model.trim="chatInput" placeholder="Type your question..." aria-label="Type your question" />
-        <button type="submit">➤</button>
+        <button type="submit" aria-label="Send message">➤</button>
       </form>
     </div>
   </div>
@@ -397,11 +406,6 @@ export default {
   },
 
   methods: {
-    feeLabel(type) {
-      const fee = Number(this.config.fees[type]);
-      return fee > 0 ? `ENTRY FEE ₹${fee}` : "ENTRY FEE TO BE ANNOUNCED";
-    },
-
     onFileChange(event) {
       const file = event.target.files && event.target.files[0];
 
@@ -414,19 +418,28 @@ export default {
         this.paymentFile = null;
         this.fileName = "";
         event.target.value = "";
+      } else {
+        this.message = "";
+        this.messageType = "";
       }
     },
 
     async submitRegistration() {
       if (!this.config.googleAppsScriptUrl) {
         this.message =
-          "Registration is not connected yet. The organiser must add the Google Sheets Web App URL before accepting entries.";
+          "Registration is not connected yet. Please contact the organiser.";
         this.messageType = "error";
         return;
       }
 
       if (!this.paymentFile) {
         this.message = "Please upload your payment screenshot.";
+        this.messageType = "error";
+        return;
+      }
+
+      if (this.form.format === "Doubles" && !this.form.partnerName.trim()) {
+        this.message = "Please enter your doubles partner's name.";
         this.messageType = "error";
         return;
       }
@@ -474,28 +487,13 @@ export default {
         formElement.remove();
 
         this.message =
-          "Your registration has been submitted for processing. Please keep your payment reference. The organiser will verify the payment and confirm your entry.";
+          "Your registration has been sent for processing. The organiser will verify your payment and confirm your entry.";
         this.messageType = "success";
 
-        this.form = {
-          playerName: "",
-          mobile: "",
-          email: "",
-          dob: "",
-          gender: "",
-          city: "",
-          category: "",
-          format: "",
-          partnerName: "",
-          partnerMobile: "",
-          amount: "",
-          utr: "",
-          consent: false
-        };
-
-        this.paymentFile = null;
-        this.fileName = "";
+        this.resetRegistrationForm();
       } catch (error) {
+        console.error("Registration error:", error);
+
         this.message =
           "We could not prepare your registration. Please try again or contact the organiser on WhatsApp.";
         this.messageType = "error";
@@ -504,15 +502,48 @@ export default {
       }
     },
 
+    resetRegistrationForm() {
+      this.form = {
+        playerName: "",
+        mobile: "",
+        email: "",
+        dob: "",
+        gender: "",
+        city: "",
+        category: "",
+        format: "",
+        partnerName: "",
+        partnerMobile: "",
+        amount: "",
+        utr: "",
+        consent: false
+      };
+
+      this.paymentFile = null;
+      this.fileName = "";
+
+      const fileInput = document.querySelector(
+        '.registration-form input[type="file"]'
+      );
+
+      if (fileInput) {
+        fileInput.value = "";
+      }
+    },
+
     fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
 
         reader.onload = () => {
-          resolve(String(reader.result).split(",")[1]);
+          const result = String(reader.result);
+          resolve(result.split(",")[1]);
         };
 
-        reader.onerror = reject;
+        reader.onerror = () => {
+          reject(new Error("Unable to read the payment file."));
+        };
+
         reader.readAsDataURL(file);
       });
     },
@@ -545,7 +576,7 @@ export default {
         q.includes("qr")
       ) {
         answer =
-          "To register, scroll to the Player Registration section, fill in the required player and event details, pay using the displayed UPI QR code, upload your payment screenshot (maximum 4 MB), and submit. Your entry remains subject to organiser payment verification.";
+          "To register, fill in the Player Registration form, pay using the displayed UPI QR code, upload your payment screenshot (maximum 4 MB), and submit. Your entry is subject to organiser payment verification.";
       } else if (
         q.includes("venue") ||
         q.includes("location") ||
