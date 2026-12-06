@@ -1,37 +1,49 @@
 <template>
   <div class="site-shell">
+
+    <!-- HEADER -->
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="HEER and AYUSHMAN home">
-        <span class="brand-mark">H<span>&</span>A</span>
-        <span class="brand-copy">BADMINTON<br><b>TOURNAMENT 2026</b></span>
+      <a class="brand" href="#home" aria-label="HEER POWER RALLY home">
+        <img :src="publicBase + 'images/logo.png'" class="brand-logo" alt="HEER POWER RALLY" />
       </a>
 
       <nav class="desktop-nav">
         <a href="#categories">Categories</a>
+        <a href="#rules">Rules</a>
         <a href="#register">Register</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <a class="nav-cta" href="#register">Register Now <span>↗</span></a>
+      <a class="nav-cta" href="#register">
+        Register Now <span>↗</span>
+      </a>
     </header>
 
     <main>
-      <section id="home" class="hero hero-fullscreen"><img :src="publicBase + 'images/heer-ayushman-hero.png'"
-          class="hero-background" alt="Animated badminton boy and girl playing in a stadium" />
+
+      <!-- HERO -->
+      <section id="home" class="hero hero-fullscreen">
+        <img :src="publicBase + 'images/heer-ayushman-hero.png'" class="hero-background"
+          alt="HEER POWER RALLY badminton tournament" />
 
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
-          <div class="eyebrow"><span></span> THE COURT IS CALLING</div>
+          <div class="eyebrow">
+            <span></span> THE COURT IS CALLING
+          </div>
 
           <p class="presenter">
-            A CELEBRATION OF SKILL, SPEED & SPORTSMANSHIP
+            PRESENTING A CELEBRATION OF SKILL, SPEED & SPORTSMANSHIP
           </p>
 
-          <h1>HEER <em>&</em><br /><span>AYUSHMAN</span></h1>
+          <h1>
+            HEER<br />
+            <span>POWER RALLY</span>
+          </h1>
 
           <div class="hero-rule">
-            <span></span> BADMINTON TOURNAMENT <span></span>
+            <span></span> BADMINTON TOURNAMENT 2026 <span></span>
           </div>
 
           <p class="hero-tagline">
@@ -47,8 +59,8 @@
             <div class="meta-divider"></div>
 
             <div>
-              <small>EVENT FORMAT</small>
-              <strong>SINGLES <b>&</b> DOUBLES</strong>
+              <small>EVENT CATEGORIES</small>
+              <strong>JUNIORS <b>&</b> SENIORS</strong>
             </div>
           </div>
 
@@ -65,51 +77,247 @@
 
         <div class="hero-bottom">
           <span>01 / 04</span>
-          <span>SMASH YOUR LIMITS</span>
+          <span>HEER POWER RALLY</span>
           <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
+      <!-- CATEGORIES -->
       <section id="categories" class="categories-section compact-section">
         <div class="section-wrap">
+
+          <div class="section-kicker">FIND YOUR EVENT</div>
+
           <div class="section-heading">
             <div>
-              <div class="section-kicker">FIND YOUR MATCH</div>
               <h2>TOURNAMENT <span>CATEGORIES</span></h2>
             </div>
-
-            <p>Choose your age group. Singles and doubles events available.</p>
+            <p>From rising junior stars to experienced senior players.</p>
           </div>
 
-          <div class="category-grid">
-            <article v-for="(category, index) in categories" :key="category" class="category-card">
-              <span class="category-number">
-                {{ String(index + 1).padStart(2, "0") }}
-              </span>
-              <h3>{{ category }}</h3>
-            </article>
+          <div class="category-summary">
+
+            <!-- JUNIOR EVENTS -->
+            <div class="category-card">
+              <div class="category-card-heading">
+                <span class="category-icon">🏸</span>
+                <h3>JUNIOR EVENTS</h3>
+              </div>
+
+              <div class="category-detail">
+                <h4>BOYS & GIRLS SINGLES</h4>
+                <div class="age-tags">
+                  <span>U9</span>
+                  <span>U11</span>
+                  <span>U13</span>
+                  <span>U15</span>
+                  <span>U17</span>
+                  <span>U19</span>
+                </div>
+              </div>
+
+              <div class="category-detail">
+                <h4>JUNIOR DOUBLES</h4>
+                <div class="age-tags">
+                  <span>U13</span>
+                  <span>U15</span>
+                  <span>U17</span>
+                  <span>U19</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SENIOR EVENTS -->
+            <div class="category-card">
+              <div class="category-card-heading">
+                <span class="category-icon">🏆</span>
+                <h3>SENIOR EVENTS</h3>
+              </div>
+
+              <div class="category-detail">
+                <h4>OPEN CATEGORY</h4>
+                <div class="event-tags">
+                  <span>MS <small>Men's Singles</small></span>
+                  <span>WS <small>Women's Singles</small></span>
+                  <span>MD <small>Men's Doubles</small></span>
+                  <span>WD <small>Women's Doubles</small></span>
+                  <span>XD <small>Mixed Doubles</small></span>
+                </div>
+              </div>
+
+              <div class="category-detail">
+                <h4>VETERAN CATEGORIES</h4>
+                <div class="event-tags">
+                  <span>30+ <small>MS / MD</small></span>
+                  <span>40+ <small>MS / MD</small></span>
+                  <span>70+ <small>Combined Doubles</small></span>
+                  <span>80+ <small>Combined Doubles</small></span>
+                </div>
+              </div>
+            </div>
+
           </div>
+
+          <p class="category-note">
+            <b>MD:</b> Two men &nbsp; | &nbsp;
+            <b>WD:</b> Two women &nbsp; | &nbsp;
+            <b>XD:</b> One man + one woman
+          </p>
 
           <div class="fee-strip">
             <span>SINGLES <b>₹{{ config.fees.singles }}</b></span>
             <span>DOUBLES <b>₹{{ config.fees.doubles }}</b></span>
           </div>
+
         </div>
       </section>
 
+      <!-- RULES AND REGULATIONS -->
+      <section id="rules" class="rules-section compact-section">
+        <div class="section-wrap">
+
+          <div class="section-heading">
+            <div>
+              <div class="section-kicker">PLAY FAIR. PLAY STRONG.</div>
+              <h2>RULES & <span>REGULATIONS</span></h2>
+            </div>
+          </div>
+
+          <div class="rules-grid">
+
+            <article class="rules-card">
+              <h3>GAME & MATCH RULES</h3>
+
+              <ul class="rules-list">
+                <li>
+                  <span>✓</span>
+                  Mavis 350 shuttlecocks will be used.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Umpire's and management's decision will be final.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Match format: 15 points, best of 3, with extension up to 21.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  All participants must carry valid age proof.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Walkover will be given if the player fails to report within
+                  30 minutes after match announcement.
+                </li>
+              </ul>
+            </article>
+
+            <article class="rules-card">
+              <h3>PARTICIPATION & PAYMENT</h3>
+
+              <ul class="rules-list">
+                <li>
+                  <span>✓</span>
+                  Minimum 12+ confirmed entries required for 30% declared
+                  cash prize.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Following age criteria is mandatory.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Only ONLINE / UPI payments will be accepted.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Spot entries and cash payments are NOT ALLOWED.
+                </li>
+
+                <li>
+                  <span>✓</span>
+                  Only paid entries will be considered in the draw.
+                </li>
+              </ul>
+            </article>
+
+          </div>
+
+          <!-- DOUBLES AGE RULES -->
+          <div class="doubles-rules">
+            <div class="doubles-rules-heading">
+              <span class="section-kicker">JUNIOR TOURNAMENT</span>
+              <h3>DOUBLES <span>AGE RULES</span></h3>
+              <p>Players can participate in their respective age group or a younger age group.</p>
+            </div>
+
+            <div class="doubles-rule-grid">
+              <div class="doubles-rule-card">
+                <span class="rule-age">U13</span>
+                <div>
+                  <b>UNDER 13 DOUBLES</b>
+                  <p>Players must be U13 or below.</p>
+                </div>
+              </div>
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">U15</span>
+                <div>
+                  <b>UNDER 15 DOUBLES</b>
+                  <p>Players must be U15 or below.</p>
+                </div>
+              </div>
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">U17</span>
+                <div>
+                  <b>UNDER 17 DOUBLES</b>
+                  <p>Players must be U17 or below.</p>
+                </div>
+              </div>
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">U19</span>
+                <div>
+                  <b>UNDER 19 DOUBLES</b>
+                  <p>Players must be U19 or below.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- REGISTRATION -->
       <section id="register" class="registration section-wrap compact-section">
+
         <div class="section-kicker">YOUR GAME STARTS HERE</div>
 
         <div class="section-heading register-heading">
           <div>
             <h2>PLAYER <span>REGISTRATION</span></h2>
-            <p>Fill in your details and complete payment to submit your entry.</p>
+            <p>
+              Fill in your details and complete payment to submit your entry.
+            </p>
           </div>
 
-          <div class="date-chip">19–20<br /><b>DEC 2026</b></div>
+          <div class="date-chip">
+            19–20<br />
+            <b>DEC 2026</b>
+          </div>
         </div>
 
         <form class="registration-form" @submit.prevent="submitRegistration">
+
           <div class="form-section-title">01 · PLAYER DETAILS</div>
 
           <div class="form-grid">
@@ -154,21 +362,60 @@
 
           <div class="form-grid event-grid">
             <label>
-              Category *
+              Tournament event *
               <select v-model="form.category" required>
-                <option value="" disabled>Select category</option>
-                <option v-for="category in categories" :key="category" :value="category">
-                  {{ category }}
-                </option>
+                <option value="" disabled>Select your event</option>
+
+                <optgroup label="JUNIOR — BOYS SINGLES">
+                  <option v-for="age in juniorSinglesAges" :key="'boys-' + age">
+                    Boys Singles - {{ age }}
+                  </option>
+                </optgroup>
+
+                <optgroup label="JUNIOR — GIRLS SINGLES">
+                  <option v-for="age in juniorSinglesAges" :key="'girls-' + age">
+                    Girls Singles - {{ age }}
+                  </option>
+                </optgroup>
+
+                <optgroup label="JUNIOR — DOUBLES">
+                  <option v-for="age in juniorDoublesAges" :key="'jd-' + age">
+                    Junior Doubles - {{ age }}
+                  </option>
+                </optgroup>
+
+                <optgroup label="SENIOR — OPEN CATEGORY">
+                  <option value="Open - MS (Men's Singles)">Open - MS (Men's Singles)</option>
+                  <option value="Open - WS (Women's Singles)">Open - WS (Women's Singles)</option>
+                  <option value="Open - MD (Men's Doubles)">Open - MD (Men's Doubles)</option>
+                  <option value="Open - WD (Women's Doubles)">Open - WD (Women's Doubles)</option>
+                  <option value="Open - XD (Mixed Doubles: 1 Man + 1 Woman)">Open - XD (Mixed Doubles: 1 Man + 1 Woman)
+                  </option>
+                </optgroup>
+
+                <optgroup label="SENIOR — 30+">
+                  <option value="30+ - MS (Men's Singles)">30+ - MS (Men's Singles)</option>
+                  <option value="30+ - MD (Men's Doubles)">30+ - MD (Men's Doubles)</option>
+                </optgroup>
+
+                <optgroup label="SENIOR — 40+">
+                  <option value="40+ - MS (Men's Singles)">40+ - MS (Men's Singles)</option>
+                  <option value="40+ - MD (Men's Doubles)">40+ - MD (Men's Doubles)</option>
+                </optgroup>
+
+                <optgroup label="SENIOR — COMBINED DOUBLES">
+                  <option value="Combined 70+ Doubles">Combined 70+ Doubles</option>
+                  <option value="Combined 80+ Doubles">Combined 80+ Doubles</option>
+                </optgroup>
               </select>
             </label>
 
             <label>
               Playing format *
               <select v-model="form.format" required>
-                <option value="" disabled>Select format</option>
-                <option>Singles</option>
-                <option>Doubles</option>
+                <option value="" disabled>Select playing format</option>
+                <option value="Singles">Singles</option>
+                <option value="Doubles">Doubles</option>
               </select>
             </label>
 
@@ -186,6 +433,7 @@
           <div class="form-section-title">03 · PAYMENT</div>
 
           <div class="payment-panel">
+
             <div class="payment-copy">
               <h3>SCAN & PAY</h3>
 
@@ -193,7 +441,7 @@
                 Scan this QR code using Google Pay, PhonePe or any UPI app.
               </p>
 
-              <img class="qr-image" :src="publicBase + config.qrImage" alt="Dipu Gaikwad UPI payment QR code" />
+              <img class="qr-image" :src="publicBase + config.qrImage" alt="UPI payment QR code" />
 
               <p class="upi-line">
                 UPI ID <b>{{ config.upiId }}</b>
@@ -223,6 +471,7 @@
                 ✓ {{ fileName }}
               </p>
             </div>
+
           </div>
 
           <label class="consent">
@@ -239,89 +488,178 @@
             {{ submitting ? "Submitting..." : "SUBMIT REGISTRATION →" }}
           </button>
 
-          <p class="registration-note">{{ config.registrationNote }}</p>
+          <p class="registration-note">
+            {{ config.registrationNote }}
+          </p>
+
         </form>
       </section>
 
+      <!-- CONTACT -->
       <section id="contact" class="contact-section compact-section">
-        <div class="section-wrap contact-grid">
-          <div>
-            <div class="section-kicker">NEED HELP?</div>
-            <h2>LET'S PLAY <span>TOGETHER.</span></h2>
-            <p>
-              Questions about registration or payment? Message the organisers.
-            </p>
+        <div class="section-wrap">
+
+          <div class="section-kicker">WE'RE HERE TO HELP</div>
+
+          <div class="section-heading contact-heading">
+            <div>
+              <h2>LET'S PLAY <span>TOGETHER.</span></h2>
+              <p>
+                Have questions about registration, payments or tournament events?
+                Get in touch with our team.
+              </p>
+            </div>
+            <div class="contact-highlight">
+              <span>🏸</span>
+              <strong>READY TO SMASH?</strong>
+              <p>We're just a message away!</p>
+            </div>
           </div>
 
-          <div class="contact-card">
-            <small>TOURNAMENT ORGANIZER</small>
-            <strong>{{ config.organizerName }}</strong>
-            <a :href="`tel:${config.organizerMobile}`">
-              +91 {{ config.organizerMobile }} · Call ↗
-            </a>
+          <div class="contact-grid">
 
-            <small>CO-ORDINATOR / WHATSAPP</small>
-            <strong>{{ config.contactName }}</strong>
-            <a :href="`tel:${config.contactMobile}`">
-              +91 {{ config.contactMobile }} · Call ↗
-            </a>
-            <a :href="whatsappUrl" target="_blank" rel="noopener">
-              WhatsApp Dipali ↗
-            </a>
+            <!-- CONTACT PERSONS -->
+            <div class="contact-card">
+              <div class="contact-card-title">
+                <span class="contact-icon">☎</span>
+                <div>
+                  <h3>CONTACT OUR TEAM</h3>
+                  <p>Reach out for any tournament assistance.</p>
+                </div>
+              </div>
 
-            <small>VENUE</small>
-            <strong>{{ config.venue }}</strong>
-            <a :href="config.venueMapUrl" target="_blank" rel="noopener">
-              Get directions on Google Maps ↗
-            </a>
+              <div class="contact-person">
+                <small>TOURNAMENT ORGANIZER</small>
+                <strong>{{ config.organizerName }}</strong>
+                <a :href="`tel:${config.organizerMobile}`">
+                  +91 {{ config.organizerMobile }} <span>CALL ↗</span>
+                </a>
+              </div>
 
-            <small>DATES & TIMINGS</small>
-            <strong>19–20 December 2026</strong>
-            <strong>{{ config.eventTimings }} on both days</strong>
+              <div class="contact-divider"></div>
+
+              <div class="contact-person">
+                <small>COORDINATOR</small>
+                <strong>{{ config.contactName }}</strong>
+                <a :href="`tel:${config.contactMobile}`">
+                  +91 {{ config.contactMobile }} <span>CALL ↗</span>
+                </a>
+              </div>
+
+              <a :href="whatsappUrl" target="_blank" rel="noopener noreferrer" class="contact-whatsapp">
+                <span>✆</span>
+                CHAT WITH US ON WHATSAPP ↗
+              </a>
+            </div>
+
+            <!-- EVENT INFORMATION -->
+            <div class="contact-card event-info-card">
+
+              <div class="contact-card-title">
+                <span class="contact-icon">📍</span>
+                <div>
+                  <h3>EVENT INFORMATION</h3>
+                  <p>Everything you need to know before arriving.</p>
+                </div>
+              </div>
+
+              <div class="event-info-item">
+                <small>TOURNAMENT VENUE</small>
+                <strong>{{ config.venue }}</strong>
+
+                <a :href="config.venueMapUrl" target="_blank" rel="noopener noreferrer">
+                  GET DIRECTIONS ON GOOGLE MAPS ↗
+                </a>
+              </div>
+
+              <div class="contact-divider"></div>
+
+              <div class="event-info-row">
+                <div>
+                  <small>TOURNAMENT DATES</small>
+                  <strong>19–20 December 2026</strong>
+                </div>
+
+                <div>
+                  <small>EVENT TIMINGS</small>
+                  <strong>{{ config.eventTimings }}</strong>
+
+                </div>
+              </div>
+
+            </div>
+
           </div>
         </div>
       </section>
+
     </main>
 
-    <footer>
-      <a class="brand" href="#home">
-        <span class="brand-mark">H<span>&</span>A</span>
-        <span class="brand-copy">
-          HEER & AYUSHMAN<br />
-          <b>BADMINTON TOURNAMENT</b>
-        </span>
-      </a>
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-main">
 
-      <span>© 2026 HEER & AYUSHMAN. LET'S SMASH.</span>
+        <a class="footer-brand" href="#home">
+          <img :src="publicBase + 'images/logo.png'" class="footer-logo" alt="HEER POWER RALLY" />
+        </a>
+
+        <div class="footer-title">
+          <h3>HEER <span>POWER RALLY</span></h3>
+          <p>BADMINTON TOURNAMENT 2026</p>
+        </div>
+
+        <div class="footer-event">
+          <span>TOURNAMENT DATES</span>
+          <strong>19–20 DECEMBER 2026</strong>
+        </div>
+
+        <a href="https://wa.me/918208762130" target="_blank" rel="noopener noreferrer" class="footer-contact">
+          <span>CONTACT / WHATSAPP</span>
+          <strong>+91 82087 62130</strong>
+        </a>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 HEER POWER RALLY. ALL RIGHTS RESERVED.</span>
+        <a href="#home">BACK TO TOP ↑</a>
+        <span>LET'S SMASH. 🏸</span>
+      </div>
     </footer>
 
+    <!-- FLOATING ACTIONS -->
     <div class="floating-actions">
+
       <a class="float-btn whatsapp" :href="whatsappUrl" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        <span>◔</span><b>WhatsApp</b>
+        <span>◔</span>
+        <b>WhatsApp</b>
       </a>
 
-      <button class="float-btn chatbot-launch" type="button" @click="chatOpen = !chatOpen"
-        aria-label="Open tournament chatbot">
-        <span>✦</span><b>Ask us</b>
+      <button class="float-btn chatbot-launch" @click="chatOpen = !chatOpen" aria-label="Open tournament chatbot">
+        <span>✦</span>
+        <b>Ask us</b>
       </button>
+
     </div>
 
+    <!-- CHATBOT -->
     <div v-if="chatOpen" class="chat-window">
+
       <div class="chat-header">
         <div>
           <b>TOURNAMENT ASSISTANT</b>
           <small>HEER & AYUSHMAN 2026</small>
         </div>
 
-        <button type="button" @click="chatOpen = false" aria-label="Close chatbot">
+        <button @click="chatOpen = false" aria-label="Close chatbot">
           ×
         </button>
       </div>
 
       <div class="chat-messages">
         <div class="bot-message">
-          Hi! 👋 Welcome to HEER & AYUSHMAN Badminton Tournament. What would you
-          like to know?
+          Hi! 👋 Welcome to HEER & AYUSHMAN Badminton Tournament.
+          What would you like to know?
         </div>
 
         <div v-for="(item, i) in chatMessages" :key="i" class="bot-message">
@@ -330,18 +668,22 @@
       </div>
 
       <div class="chat-quick">
-        <button v-for="q in quickQuestions" :key="q" type="button" @click="askQuestion(q)">
+        <button v-for="q in quickQuestions" :key="q" @click="askQuestion(q)">
           {{ q }}
         </button>
       </div>
 
       <form class="chat-input" @submit.prevent="sendChat">
         <input v-model.trim="chatInput" placeholder="Type your question..." aria-label="Type your question" />
-        <button type="submit" aria-label="Send message">➤</button>
+
+        <button type="submit">➤</button>
       </form>
+
     </div>
+
   </div>
 </template>
+
 
 <script>
 import { categories, tournamentConfig } from "./config";
@@ -353,6 +695,11 @@ export default {
     return {
       categories,
       config: tournamentConfig,
+      juniorSinglesAges: ["U9", "U11", "U13", "U15", "U17", "U19"],
+
+      juniorDoublesAges: ["U13", "U15", "U17", "U19"],
+
+      openEvents: ["MS", "WS", "MD", "WD", "XD"],
 
       form: {
         playerName: "",
@@ -390,6 +737,7 @@ export default {
         "Contact"
       ]
     };
+
   },
   computed: {
     publicBase() {
