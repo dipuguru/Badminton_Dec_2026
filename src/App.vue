@@ -8,7 +8,6 @@
       </a>
 
       <nav class="desktop-nav">
-        <a href="#categories">Categories</a>
         <a href="#rules">Rules</a>
         <a href="#register">Register</a>
         <a href="#contact">Contact</a>
@@ -52,121 +51,35 @@
 
           <div class="hero-meta">
             <div>
-              <small>TOURNAMENT DATES</small>
-              <strong>19–20 DEC <b>2026</b></strong>
+              <small>TOURNAMENT DATE</small>
+              <strong>13 DEC <b>2026</b></strong>
             </div>
 
             <div class="meta-divider"></div>
 
             <div>
-              <small>EVENT CATEGORIES</small>
-              <strong>JUNIORS <b>&</b> SENIORS</strong>
+              <small>TOURNAMENT VENUE</small>
+              <strong>TRIPLE A ARENA</strong>
             </div>
           </div>
+
+
 
           <div class="hero-actions">
             <a class="btn btn-gold" href="#register">
               Register for the tournament <span>→</span>
             </a>
 
-            <a class="btn btn-outline" href="#categories">
-              Explore categories
+            <a class="btn btn-outline" href="#contact">
+              Venue & Contact
             </a>
           </div>
         </div>
 
         <div class="hero-bottom">
-          <span>01 / 04</span>
+          <span>01 / 03</span>
           <span>HEER POWER RALLY</span>
           <span>SCROLL TO EXPLORE ↓</span>
-        </div>
-      </section>
-
-      <!-- CATEGORIES -->
-      <section id="categories" class="categories-section compact-section">
-        <div class="section-wrap">
-
-          <div class="section-kicker">FIND YOUR EVENT</div>
-
-          <div class="section-heading">
-            <div>
-              <h2>TOURNAMENT <span>CATEGORIES</span></h2>
-            </div>
-            <p>From rising junior stars to experienced senior players.</p>
-          </div>
-
-          <div class="category-summary">
-
-            <div class="category-card">
-              <div class="category-card-heading">
-                <span class="category-icon">🏸</span>
-                <h3>JUNIOR EVENTS</h3>
-              </div>
-
-              <div class="category-detail">
-                <h4>BOYS & GIRLS SINGLES</h4>
-                <div class="age-tags">
-                  <span>U9</span>
-                  <span>U11</span>
-                  <span>U13</span>
-                  <span>U15</span>
-                  <span>U17</span>
-                  <span>U19</span>
-                </div>
-              </div>
-
-              <div class="category-detail">
-                <h4>JUNIOR DOUBLES</h4>
-                <div class="age-tags">
-                  <span>U13</span>
-                  <span>U15</span>
-                  <span>U17</span>
-                  <span>U19</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="category-card">
-              <div class="category-card-heading">
-                <span class="category-icon">🏆</span>
-                <h3>SENIOR EVENTS</h3>
-              </div>
-
-              <div class="category-detail">
-                <h4>OPEN CATEGORY</h4>
-                <div class="event-tags">
-                  <span>MS <small>Men's Singles</small></span>
-                  <span>WS <small>Women's Singles</small></span>
-                  <span>MD <small>Men's Doubles</small></span>
-                  <span>WD <small>Women's Doubles</small></span>
-                  <span>XD <small>Mixed Doubles</small></span>
-                </div>
-              </div>
-
-              <div class="category-detail">
-                <h4>VETERAN CATEGORIES</h4>
-                <div class="event-tags">
-                  <span>30+ <small>MS / MD</small></span>
-                  <span>40+ <small>MS / MD</small></span>
-                  <span>70+ <small>Combined Doubles</small></span>
-                  <span>80+ <small>Combined Doubles</small></span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-
-          <p class="category-note">
-            <b>MD:</b> Two men &nbsp; | &nbsp;
-            <b>WD:</b> Two women &nbsp; | &nbsp;
-            <b>XD:</b> One man + one woman
-          </p>
-
-          <div class="fee-strip">
-            <span>SINGLES <b>₹{{ config.fees.singles }}</b></span>
-            <span>DOUBLES <b>₹{{ config.fees.doubles }}</b></span>
-          </div>
-
         </div>
       </section>
 
@@ -267,7 +180,7 @@
           </div>
 
           <div class="date-chip">
-            19–20<br />
+            13TH<br />
             <b>DEC 2026</b>
           </div>
         </div>
@@ -560,7 +473,7 @@
               <div class="event-info-row">
                 <div>
                   <small>TOURNAMENT DATES</small>
-                  <strong>19–20 December 2026</strong>
+                  <strong>{{ config.dates }}</strong>
                 </div>
 
                 <div>
@@ -592,12 +505,13 @@
 
         <div class="footer-event">
           <span>TOURNAMENT DATES</span>
-          <strong>19–20 DECEMBER 2026</strong>
+          <strong>{{ config.dates }}</strong>
         </div>
 
-        <a href="https://wa.me/918208762130" target="_blank" rel="noopener noreferrer" class="footer-contact">
+        <a :href="`https://wa.me/${config.whatsappNumber}`" target="_blank" rel="noopener noreferrer"
+          class="footer-contact">
           <span>CONTACT / WHATSAPP</span>
-          <strong>+91 82087 62130</strong>
+          <strong>+91 {{ config.whatsappDisplay }}</strong>
         </a>
 
       </div>
@@ -630,7 +544,7 @@
       <div class="chat-header">
         <div>
           <b>TOURNAMENT ASSISTANT</b>
-          <small>HEER & AYUSHMAN 2026</small>
+          <small>HEER POWER RALLY 2026</small>
         </div>
 
         <button @click="chatOpen = false" aria-label="Close chatbot">×</button>
@@ -638,7 +552,7 @@
 
       <div class="chat-messages">
         <div class="bot-message">
-          Hi! 👋 Welcome to HEER & AYUSHMAN Badminton Tournament.
+          Hi! 👋 Welcome to HEER POWER RALLY Badminton Tournament.
           What would you like to know?
         </div>
 
@@ -665,14 +579,13 @@
 
 
 <script>
-import { categories, tournamentConfig } from "./config";
+import { tournamentConfig } from "./config";
 
 export default {
   name: "App",
 
   data() {
     return {
-      categories,
       config: tournamentConfig,
 
       juniorSinglesAges: ["U9", "U11", "U13", "U15", "U17", "U19"],
@@ -707,7 +620,6 @@ export default {
       quickQuestions: [
         "Tournament dates",
         "Timings",
-        "Categories",
         "Entry fees",
         "How to register",
         "Venue",
@@ -724,7 +636,7 @@ export default {
 
     whatsappUrl() {
       return `https://wa.me/${this.config.whatsappNumber}?text=${encodeURIComponent(
-        "Hi, I have a query about the HEER & AYUSHMAN Badminton Tournament on 19–20 December 2026."
+        `Hi, I have a query about ${this.config.name} on ${this.config.dates}.`
       )}`;
     },
 
@@ -736,7 +648,7 @@ export default {
 
       if (!year || !month || !day) return null;
 
-      const tournamentDate = new Date(2026, 11, 19);
+      const tournamentDate = new Date(2026, 11, 13);
       let age = tournamentDate.getFullYear() - year;
 
       const birthdayThisYear = new Date(
@@ -841,10 +753,10 @@ export default {
         const maximumAge = Number(juniorMatch[1]);
 
         // U19 means the player must be younger than 19
-        // on 19 December 2026.
+        // on 13 December 2026.
         if (age >= maximumAge) {
           this.showError(
-            `Age eligibility error! Your age on 19 December 2026 is ${age}. You are not eligible for U${maximumAge}. Please select the correct age category.`
+            `Age eligibility error! Your age on 13 December 2026 is ${age}. You are not eligible for U${maximumAge}. Please select the correct age category.`
           );
           return false;
         }
@@ -853,7 +765,7 @@ export default {
       // 30+ category.
       if (category.includes("30+") && age < 30) {
         this.showError(
-          `You must be at least 30 years old on 19 December 2026 to participate in the 30+ category. Your age will be ${age}.`
+          `You must be at least 30 years old on 13 December 2026 to participate in the 30+ category. Your age will be ${age}.`
         );
         return false;
       }
@@ -861,7 +773,7 @@ export default {
       // 40+ category.
       if (category.includes("40+") && age < 40) {
         this.showError(
-          `You must be at least 40 years old on 19 December 2026 to participate in the 40+ category. Your age will be ${age}.`
+          `You must be at least 40 years old on 13 December 2026 to participate in the 40+ category. Your age will be ${age}.`
         );
         return false;
       }
@@ -1180,16 +1092,15 @@ export default {
       let answer = "";
 
       if (q.includes("date") || q.includes("when")) {
-        answer =
-          "The HEER & AYUSHMAN Badminton Tournament is scheduled for 19 and 20 December 2026.";
+        answer = `The ${this.config.name} tournament is on ${this.config.dates}.`;
       } else if (
         q.includes("time") ||
         q.includes("timing") ||
         q.includes("hour")
       ) {
-        answer = `Tournament timings are ${this.config.eventTimings} on both 19 and 20 December 2026.`;
-      } else if (q.includes("categor")) {
-        answer = `Tournament categories: ${this.categories.join(", ")}.`;
+        answer = `Tournament timings are ${this.config.eventTimings} on ${this.config.dates}.`;
+      } else if (q.includes("categor") || q.includes("event")) {
+        answer = "Available events are listed in the Tournament Event dropdown in the registration form. Choose your event there.";
       } else if (
         q.includes("fee") ||
         q.includes("price") ||
@@ -1228,7 +1139,7 @@ export default {
       ) {
         answer = `You can contact ${this.config.organizerName} on +91 ${this.config.organizerMobile}, or ${this.config.contactName} on +91 ${this.config.contactMobile}. WhatsApp: https://wa.me/${this.config.whatsappNumber}`;
       } else {
-        answer = `I can help with tournament dates, timings, categories, entry fees, registration, venue and organiser contacts. Venue: ${this.config.venue}. Timings: ${this.config.eventTimings}. Contact ${this.config.organizerName} (${this.config.organizerMobile}) or ${this.config.contactName} (${this.config.contactMobile}).`;
+        answer = `I can help with tournament dates, timings, entry fees, registration, venue and organiser contacts. Venue: ${this.config.venue}. Timings: ${this.config.eventTimings}. Singles: ₹${this.config.fees.singles}; Doubles: ₹${this.config.fees.doubles}. Contact ${this.config.organizerName} (${this.config.organizerMobile}) or ${this.config.contactName} (${this.config.contactMobile}).`;
       }
 
       this.chatMessages.push(`You asked: ${question}`, answer);

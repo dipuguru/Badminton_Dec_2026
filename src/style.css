@@ -2411,7 +2411,7 @@ footer>span {
 
     .contact-person>a,
     .event-info-item>a {
-        font-size: 11px;
+        font-size: 14px;
     }
 
     .event-info-row {
@@ -2609,5 +2609,170 @@ textarea:focus-visible {
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   RESPONSIVE HERO SECTION
+========================================= */
+
+.hero.hero-fullscreen {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+}
+
+/* Background image */
+.hero.hero-fullscreen .hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center center;
+}
+
+/* Overlay */
+.hero.hero-fullscreen .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+/* Hero content */
+.hero.hero-fullscreen .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 6% 90px;
+    box-sizing: border-box;
+}
+
+/* Bottom information */
+.hero.hero-fullscreen .hero-bottom {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    width: 100%;
+    padding: 0 6%;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+    .hero.hero-fullscreen {
+        min-height: 90vh;
+        min-height: 90svh;
+    }
+
+    .hero.hero-fullscreen .hero-content {
+        padding: 100px 5% 90px;
+    }
+
+    .hero.hero-fullscreen .hero-background {
+        object-position: center center;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+    .hero.hero-fullscreen {
+        min-height: 100svh;
+        height: auto;
+        align-items: center;
+    }
+
+    .hero.hero-fullscreen .hero-background {
+        object-fit: cover;
+        object-position: 58% center;
+    }
+
+    .hero.hero-fullscreen .hero-content {
+        width: 100%;
+        padding: 105px 22px 100px;
+        text-align: center;
+    }
+
+    .hero.hero-fullscreen .hero-meta {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero.hero-fullscreen .fee-strip {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero.hero-fullscreen .hero-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .hero.hero-fullscreen .hero-actions .btn {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+
+    .hero.hero-fullscreen .hero-bottom {
+        bottom: 12px;
+        padding: 0 15px;
+        font-size: 10px;
+        gap: 8px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+    .hero.hero-fullscreen .hero-content {
+        padding: 95px 16px 85px;
+    }
+
+    .hero.hero-fullscreen .hero-background {
+        object-position: 60% center;
+    }
+
+    .hero.hero-fullscreen h1 {
+        font-size: clamp(38px, 11vw, 54px);
+        line-height: 1.05;
+    }
+
+    .hero.hero-fullscreen .presenter {
+        font-size: 11px;
+    }
+
+    .hero.hero-fullscreen .hero-tagline {
+        font-size: 13px;
+    }
+
+    .hero.hero-fullscreen .hero-meta strong {
+        font-size: 15px;
     }
 }
