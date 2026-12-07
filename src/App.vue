@@ -315,30 +315,7 @@
             </label>
           </div>
 
-          <!-- LIVE VALIDATION FEEDBACK -->
-          <div v-if="form.category" class="fee-validation-panel">
-            <p v-if="expectedFormat">
-              Selected event requires:
-              <strong>{{ expectedFormat }}</strong>
-            </p>
 
-            <p v-if="expectedFormat">
-              Correct entry fee:
-              <strong>₹{{ expectedAmount }}</strong>
-            </p>
-
-            <p v-if="formatMismatch" class="validation-error">
-              ⚠ This event is a {{ expectedFormat }} event. Please select {{ expectedFormat }} as the playing format.
-            </p>
-
-            <p v-else-if="form.format && expectedFormat" class="validation-success">
-              ✓ Event and playing format match.
-            </p>
-
-            <p v-if="amountMismatch" class="validation-error">
-              ⚠ The correct fee for this event is ₹{{ expectedAmount }}. Please enter the exact amount.
-            </p>
-          </div>
 
           <div class="form-section-title">03 · PAYMENT</div>
 
@@ -400,9 +377,23 @@
             {{ submitting ? "Submitting..." : "SUBMIT REGISTRATION →" }}
           </button>
 
+
+          <div v-if="message" class="registration-message" :class="messageType" role="alert">
+            <strong v-if="messageType === 'success'">
+              ✓ REGISTRATION SUCCESSFUL!
+            </strong>
+
+            <strong v-else>
+              REGISTRATION ERROR
+            </strong>
+
+
+          </div>
+
           <p class="registration-note">
             {{ config.registrationNote }}
           </p>
+
 
         </form>
       </section>
@@ -592,68 +583,154 @@
 </template>
 
 
+
+
 <script>
 import { tournamentConfig } from "./config";
 
 const TOURNAMENT_DATE = "2026-12-13";
 const MAX_FILE_SIZE = 4 * 1024 * 1024;
-const ALLOWED_FILE_TYPES = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+
+const ALLOWED_FILE_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "application/pdf"
+];
 
 export default {
   name: "App",
+
   data() {
     return {
       config: tournamentConfig,
+
       juniorSinglesAges: ["U9", "U11", "U13", "U15", "U17", "U19"],
       juniorDoublesAges: ["U13", "U15", "U17", "U19"],
       openEvents: ["MS", "WS", "MD", "WD", "XD"],
+
       form: {
-        playerName: "", mobile: "", email: "", dob: "", gender: "", city: "",
-        category: "", format: "", partnerName: "", partnerMobile: "",
-        partnerDob: "", partnerGender: "", amount: "", utr: "", consent: false
+        playerName: "",
+        mobile: "",
+        email: "",
+        dob: "",
+        gender: "",
+        city: "",
+        category: "",
+        format: "",
+        partnerName: "",
+        partnerMobile: "",
+        partnerDob: "",
+        partnerGender: "",
+        amount: "",
+        utr: "",
+        consent: false
       },
+
       paymentFile: null,
       fileName: "",
       submitting: false,
+
       message: "",
       messageType: "",
+
       chatOpen: false,
       chatInput: "",
       chatMessages: [],
-      quickQuestions: ["Tournament dates", "Timings", "Entry fees", "How to register", "Venue", "Organizers", "Contact"]
+
+      quickQuestions: [
+        "Tournament dates",
+        "Timings",
+        "Entry fees",
+        "How to register",
+        "Venue",
+        "Organizers",
+        "Contact"
+      ]
     };
   },
+
   computed: {
-    publicBase() { return process.env.BASE_URL || "/"; },
-    whatsappUrl() {
-      return `https://wa.me/${this.config.whatsappNumber}?text=${encodeURIComponent(`Hi, I have a query about ${this.config.name} on ${this.config.dates}.`)}`;
+    publicBase() {
+      return process.env.BASE_URL || "/";
     },
-    playerAgeOnTournamentDate() { return this.calculateAge(this.form.dob); },
-    partnerAgeOnTournamentDate() { return this.calculateAge(this.form.partnerDob); },
-    expectedFormat() { return this.getCategoryFormat(this.form.category); },
+
+    whatsappUrl() {
+      return `https://wa.me/${this.config.whatsappNumber}?text=${encodeURIComponent(
+        `Hi, I have a query about ${this.config.name} on ${this.config.dates}.`
+      )}`;
+    },
+
+    playerAgeOnTournamentDate() {
+      return this.calculateAge(this.form.dob);
+    },
+
+    partnerAgeOnTournamentDate() {
+      return this.calculateAge(this.form.partnerDob);
+    },
+
+    expectedFormat() {
+      return this.getCategoryFormat(this.form.category);
+    },
+
     expectedAmount() {
-      if (this.expectedFormat === "Singles") return Number(this.config.fees.singles);
-      if (this.expectedFormat === "Doubles") return Number(this.config.fees.doubles);
+      if (this.expectedFormat === "Singles") {
+        return Number(this.config.fees.singles);
+      }
+
+      if (this.expectedFormat === "Doubles") {
+        return Number(this.config.fees.doubles);
+      }
+
       return 0;
     },
-    formatMismatch() { return Boolean(this.form.category && this.form.format && this.expectedFormat && this.form.format !== this.expectedFormat); },
+
+    formatMismatch() {
+      return Boolean(
+        this.form.category &&
+        this.form.format &&
+        this.expectedFormat &&
+        this.form.format !== this.expectedFormat
+      );
+    },
+
     amountMismatch() {
-      if (!this.form.category || !this.expectedAmount || this.form.amount === "" || this.form.amount === null) return false;
+      if (
+        !this.form.category ||
+        !this.expectedAmount ||
+        this.form.amount === "" ||
+        this.form.amount === null
+      ) {
+        return false;
+      }
+
       return Number(this.form.amount) !== this.expectedAmount;
     }
   },
+
   watch: {
     "form.category"() {
-      this.message = "";
-      this.messageType = "";
+      // Do not clear a success message when the form is reset.
+      if (this.messageType !== "success") {
+        this.message = "";
+        this.messageType = "";
+      }
+
       const required = this.getCategoryFormat(this.form.category);
-      if (required) this.form.format = required;
+
+      if (required) {
+        this.form.format = required;
+      } else {
+        this.form.format = "";
+      }
+
       this.form.partnerName = "";
       this.form.partnerMobile = "";
       this.form.partnerDob = "";
       this.form.partnerGender = "";
       this.form.amount = "";
     },
+
     "form.format"(value) {
       if (value !== "Doubles") {
         this.form.partnerName = "";
@@ -663,192 +740,656 @@ export default {
       }
     }
   },
+
   methods: {
-    showError(message) { this.message = message; this.messageType = "error"; },
+    showError(message) {
+      this.message = message;
+      this.messageType = "error";
+    },
+
     calculateAge(dob) {
-      if (!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) return null;
+      if (!dob || !/^\d{4}-\d{2}-\d{2}$/.test(dob)) {
+        return null;
+      }
+
       const [y, m, d] = dob.split("-").map(Number);
       const birth = new Date(y, m - 1, d);
-      if (birth.getFullYear() !== y || birth.getMonth() !== m - 1 || birth.getDate() !== d) return null;
+
+      if (
+        birth.getFullYear() !== y ||
+        birth.getMonth() !== m - 1 ||
+        birth.getDate() !== d
+      ) {
+        return null;
+      }
+
       const [ty, tm, td] = TOURNAMENT_DATE.split("-").map(Number);
       let age = ty - y;
-      if (new Date(ty, tm - 1, td) < new Date(ty, m - 1, d)) age--;
+
+      if (new Date(ty, tm - 1, td) < new Date(ty, m - 1, d)) {
+        age--;
+      }
+
       return age;
     },
+
     getCategoryFormat(category) {
-      const value = String(category || "").toLowerCase();
+      const value = String(category || "").trim().toUpperCase();
+
       if (!value) return "";
-      if (value.includes("doubles")) return "Doubles";
-      if (value.includes("singles")) return "Singles";
+
+      const eventMatch = value.match(
+        /(?:^|[^A-Z0-9])(MS|WS|MD|WD|XD)(?:$|[^A-Z0-9])/
+      );
+
+      if (eventMatch) {
+        return ["MS", "WS"].includes(eventMatch[1])
+          ? "Singles"
+          : "Doubles";
+      }
+
+      if (value.includes("DOUBLES")) return "Doubles";
+      if (value.includes("SINGLES")) return "Singles";
+
       return "";
     },
+
+    getEventCode(category) {
+      const value = String(category || "").trim().toUpperCase();
+
+      const match = value.match(
+        /(?:^|[^A-Z0-9])(MS|WS|MD|WD|XD)(?:$|[^A-Z0-9])/
+      );
+
+      return match ? match[1] : "";
+    },
+
     validatePlayer(person, role = "Player") {
-      if (!person.name || !person.name.trim()) return `${role}: please enter the full name.`;
-      if (role === "Player" && !/^[6-9]\d{9}$/.test(person.mobile || "")) return "Please enter a valid 10-digit Indian mobile number.";
-      if (!person.dob) return `${role}: please select date of birth.`;
+      if (!person.name || !person.name.trim()) {
+        return `${role}: please enter the full name.`;
+      }
+
+      if (
+        role === "Player" &&
+        !/^[6-9]\d{9}$/.test(String(person.mobile || "").trim())
+      ) {
+        return "Please enter a valid 10-digit Indian mobile number.";
+      }
+
+      if (!person.dob) {
+        return `${role}: please select date of birth.`;
+      }
+
       const age = this.calculateAge(person.dob);
-      if (age === null || age < 0) return `${role}: please enter a valid date of birth that is not after the tournament date.`;
-      if (!person.gender || !["Male", "Female"].includes(person.gender)) return `${role}: please select Male or Female.`;
+
+      if (age === null || age < 0) {
+        return `${role}: please enter a valid date of birth that is not after the tournament date.`;
+      }
+
+      if (!person.gender || !["Male", "Female"].includes(person.gender)) {
+        return `${role}: please select Male or Female.`;
+      }
+
       return "";
     },
+
     validateRegistration() {
       const f = this.form;
-      if (!f.playerName.trim()) return this.showError("Please enter the player's full name."), false;
-      if (!/^[6-9]\d{9}$/.test(f.mobile.trim())) return this.showError("Please enter a valid 10-digit Indian mobile number."), false;
-      if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return this.showError("Please enter a valid email address."), false;
-      if (!f.dob) return this.showError("Please select the player's date of birth."), false;
-      const age = this.calculateAge(f.dob);
-      if (age === null || age < 0) return this.showError("Please enter a valid date of birth. The player cannot be born after 13 December 2026."), false;
-      if (!f.gender || !["Male", "Female"].includes(f.gender)) return this.showError("Please select Male or Female."), false;
-      if (!f.city.trim()) return this.showError("Please enter the player's city."), false;
-      if (!f.category) return this.showError("Please select a tournament event."), false;
-      const requiredFormat = this.getCategoryFormat(f.category);
-      if (!requiredFormat) return this.showError("Please select a valid tournament event."), false;
-      if (f.format !== requiredFormat) return this.showError(`The selected event requires ${requiredFormat}. Please use the matching playing format.`), false;
+      const cat = String(f.category || "").trim().toUpperCase();
 
-      const cat = f.category.toLowerCase();
-      const junior = cat.match(/\bu(9|11|13|15|17|19)\b/);
-      if (junior && age >= Number(junior[1])) return this.showError(`The player's age on 13 December 2026 is ${age}. The selected U${junior[1]} category requires an age below ${junior[1]}.`), false;
-      if (cat.includes("30+") && age < 30) return this.showError("The player must be at least 30 years old on 13 December 2026."), false;
-      if (cat.includes("40+") && age < 40) return this.showError("The player must be at least 40 years old on 13 December 2026."), false;
-      if ((cat.includes("boys singles") || cat.includes("men's singles") || cat.includes("men's doubles")) && f.gender !== "Male") return this.showError("This event requires a male player."), false;
-      if ((cat.includes("girls singles") || cat.includes("women's singles") || cat.includes("women's doubles")) && f.gender !== "Female") return this.showError("This event requires a female player."), false;
-
-      if (requiredFormat === "Doubles") {
-        if (!f.partnerName.trim()) return this.showError("Please enter your doubles partner's full name."), false;
-        if (f.partnerMobile && !/^[6-9]\d{9}$/.test(f.partnerMobile.trim())) return this.showError("Please enter a valid 10-digit partner mobile number, or leave it blank."), false;
-        if (!f.partnerDob) return this.showError("Please enter your partner's date of birth."), false;
-        const partnerAge = this.calculateAge(f.partnerDob);
-        if (partnerAge === null || partnerAge < 0) return this.showError("Please enter a valid partner date of birth."), false;
-        if (!f.partnerGender || !["Male", "Female"].includes(f.partnerGender)) return this.showError("Please select your partner's gender."), false;
-        if (junior && partnerAge >= Number(junior[1])) return this.showError(`Your partner is not eligible for the selected U${junior[1]} doubles category. Both players must be below that age.`), false;
-        if (cat.includes("30+") && partnerAge < 30) return this.showError("Both players must be at least 30 years old for the 30+ doubles event."), false;
-        if (cat.includes("40+") && partnerAge < 40) return this.showError("Both players must be at least 40 years old for the 40+ doubles event."), false;
-        if (cat.includes("combined 70+") && age + partnerAge < 70) return this.showError("The combined age of both players must be at least 70 on 13 December 2026."), false;
-        if (cat.includes("combined 80+") && age + partnerAge < 80) return this.showError("The combined age of both players must be at least 80 on 13 December 2026."), false;
-        if (cat.includes("men's doubles") && f.partnerGender !== "Male") return this.showError("Both players in Men's Doubles must be male."), false;
-        if (cat.includes("women's doubles") && f.partnerGender !== "Female") return this.showError("Both players in Women's Doubles must be female."), false;
-        if (cat.includes("mixed doubles") && f.gender === f.partnerGender) return this.showError("Mixed Doubles requires one male and one female player."), false;
+      // 1. Player details
+      if (!f.playerName || !f.playerName.trim()) {
+        this.showError("Please enter the player's full name.");
+        return false;
       }
 
-      if (!Number.isFinite(Number(f.amount)) || Number(f.amount) !== this.expectedAmount) return this.showError(`Incorrect amount. The exact ${requiredFormat} entry fee is ₹${this.expectedAmount}.`), false;
-      if (!this.paymentFile) return this.showError("Please upload your payment screenshot."), false;
-      if (!ALLOWED_FILE_TYPES.includes(this.paymentFile.type)) return this.showError("Upload only JPG, PNG, WEBP or PDF files."), false;
-      if (this.paymentFile.size <= 0 || this.paymentFile.size > MAX_FILE_SIZE) return this.showError("Payment proof must be a non-empty file of maximum 4 MB."), false;
-      if (!f.consent) return this.showError("Please confirm that your details are correct."), false;
+      if (!/^[6-9]\d{9}$/.test(String(f.mobile || "").trim())) {
+        this.showError("Please enter a valid 10-digit Indian mobile number.");
+        return false;
+      }
+
+      if (
+        f.email &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())
+      ) {
+        this.showError("Please enter a valid email address.");
+        return false;
+      }
+
+      if (!f.dob) {
+        this.showError("Please select the player's date of birth.");
+        return false;
+      }
+
+      const age = this.calculateAge(f.dob);
+
+      if (age === null || age < 0) {
+        this.showError("Please enter a valid date of birth.");
+        return false;
+      }
+
+      if (!["Male", "Female"].includes(f.gender)) {
+        this.showError("Please select Male or Female.");
+        return false;
+      }
+
+      if (!f.city || !f.city.trim()) {
+        this.showError("Please enter the player's city.");
+        return false;
+      }
+
+      // 2. Event and format
+      if (!cat) {
+        this.showError("Please select a tournament event.");
+        return false;
+      }
+
+      const requiredFormat = this.getCategoryFormat(f.category);
+      const eventCode = this.getEventCode(f.category);
+
+      if (!requiredFormat) {
+        this.showError("Invalid tournament event. Please select a valid event.");
+        return false;
+      }
+
+      if (f.format !== requiredFormat) {
+        this.showError(`This event requires ${requiredFormat} format.`);
+        return false;
+      }
+
+      // 3. Junior age eligibility
+      const juniorMatch = cat.match(/\bU(9|11|13|15|17|19)\b/);
+
+      if (juniorMatch && age >= Number(juniorMatch[1])) {
+        this.showError(
+          `The player must be below ${juniorMatch[1]} years.`
+        );
+        return false;
+      }
+
+      // 4. Senior age eligibility
+      if (cat.includes("30+") && age < 30) {
+        this.showError("The player must be at least 30 years old.");
+        return false;
+      }
+
+      if (cat.includes("40+") && age < 40) {
+        this.showError("The player must be at least 40 years old.");
+        return false;
+      }
+
+      // 5. Player gender
+      const boysSingles = cat.includes("BOYS SINGLES");
+      const girlsSingles = cat.includes("GIRLS SINGLES");
+
+      if (
+        (boysSingles || eventCode === "MS" || eventCode === "MD") &&
+        f.gender !== "Male"
+      ) {
+        this.showError("This event requires a male player.");
+        return false;
+      }
+
+      if (
+        (girlsSingles || eventCode === "WS" || eventCode === "WD") &&
+        f.gender !== "Female"
+      ) {
+        this.showError("This event requires a female player.");
+        return false;
+      }
+
+      // 6. Doubles partner validation
+      if (requiredFormat === "Doubles") {
+        if (!f.partnerName || !f.partnerName.trim()) {
+          this.showError("Please enter your doubles partner's full name.");
+          return false;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(String(f.partnerMobile || "").trim())) {
+          this.showError("Please enter a valid 10-digit partner mobile number.");
+          return false;
+        }
+
+        if (!f.partnerDob) {
+          this.showError("Please enter your partner's date of birth.");
+          return false;
+        }
+
+        const partnerAge = this.calculateAge(f.partnerDob);
+
+        if (partnerAge === null || partnerAge < 0) {
+          this.showError("Please enter a valid partner date of birth.");
+          return false;
+        }
+
+        if (!["Male", "Female"].includes(f.partnerGender)) {
+          this.showError("Please select your partner's gender.");
+          return false;
+        }
+
+        if (juniorMatch && partnerAge >= Number(juniorMatch[1])) {
+          this.showError(
+            `Both players must be below ${juniorMatch[1]} years.`
+          );
+          return false;
+        }
+
+        if (cat.includes("30+") && partnerAge < 30) {
+          this.showError("Both players must be at least 30 years old.");
+          return false;
+        }
+
+        if (cat.includes("40+") && partnerAge < 40) {
+          this.showError("Both players must be at least 40 years old.");
+          return false;
+        }
+
+        if (cat.includes("COMBINED 70+") && age + partnerAge < 70) {
+          this.showError("Combined age must be at least 70 years.");
+          return false;
+        }
+
+        if (cat.includes("COMBINED 80+") && age + partnerAge < 80) {
+          this.showError("Combined age must be at least 80 years.");
+          return false;
+        }
+
+        if (
+          eventCode === "MD" &&
+          (f.gender !== "Male" || f.partnerGender !== "Male")
+        ) {
+          this.showError("Both players in Men's Doubles must be male.");
+          return false;
+        }
+
+        if (
+          eventCode === "WD" &&
+          (f.gender !== "Female" || f.partnerGender !== "Female")
+        ) {
+          this.showError("Both players in Women's Doubles must be female.");
+          return false;
+        }
+
+        if (
+          eventCode === "XD" &&
+          f.gender === f.partnerGender
+        ) {
+          this.showError(
+            "Mixed Doubles requires one male and one female player."
+          );
+          return false;
+        }
+      }
+
+      // 7. Exact fee
+      if (
+        !Number.isFinite(Number(f.amount)) ||
+        Number(f.amount) !== this.expectedAmount
+      ) {
+        this.showError(
+          `The exact ${requiredFormat} entry fee is ₹${this.expectedAmount}.`
+        );
+        return false;
+      }
+
+      // 8. Payment screenshot
+      if (!this.paymentFile) {
+        this.showError("Please upload your payment screenshot.");
+        return false;
+      }
+
+      if (!ALLOWED_FILE_TYPES.includes(this.paymentFile.type)) {
+        this.showError("Upload only JPG, PNG, WEBP or PDF files.");
+        return false;
+      }
+
+      if (
+        this.paymentFile.size <= 0 ||
+        this.paymentFile.size > MAX_FILE_SIZE
+      ) {
+        this.showError(
+          "Payment proof must be a non-empty file of maximum 4 MB."
+        );
+        return false;
+      }
+
+      // 9. Consent
+      if (!f.consent) {
+        this.showError("Please confirm that your details are correct.");
+        return false;
+      }
+
       return true;
     },
+
     onFileChange(event) {
       const file = event.target.files && event.target.files[0];
+
       this.paymentFile = file || null;
       this.fileName = file ? file.name : "";
-      if (!file) { this.message = ""; this.messageType = ""; return; }
+
+      if (!file) {
+        this.message = "";
+        this.messageType = "";
+        return;
+      }
+
       if (!ALLOWED_FILE_TYPES.includes(file.type)) {
-        this.paymentFile = null; this.fileName = ""; event.target.value = "";
-        return this.showError("Invalid file type. Upload JPG, PNG, WEBP or PDF.");
+        this.paymentFile = null;
+        this.fileName = "";
+        event.target.value = "";
+
+        return this.showError(
+          "Invalid file type. Upload JPG, PNG, WEBP or PDF."
+        );
       }
+
       if (file.size <= 0 || file.size > MAX_FILE_SIZE) {
-        this.paymentFile = null; this.fileName = ""; event.target.value = "";
-        return this.showError("Payment proof must be a non-empty file of maximum 4 MB.");
+        this.paymentFile = null;
+        this.fileName = "";
+        event.target.value = "";
+
+        return this.showError(
+          "Payment proof must be a non-empty file of maximum 4 MB."
+        );
       }
-      this.message = ""; this.messageType = "";
+
+      this.message = "";
+      this.messageType = "";
     },
+
     async submitRegistration() {
-      this.message = ""; this.messageType = "";
-      if (this.submitting || !this.validateRegistration()) return;
-      if (!this.config.googleAppsScriptUrl) return this.showError("Registration service is not configured. Please contact the organiser.");
+      this.message = "";
+      this.messageType = "";
+
+      if (this.submitting) return;
+
+      if (!this.validateRegistration()) return;
+
+      if (!this.config.googleAppsScriptUrl) {
+        this.showError(
+          "Registration service is not configured. Please contact the organiser."
+        );
+        return;
+      }
+
       this.submitting = true;
+
       let listener;
       let timeoutId;
       let formElement;
+
       try {
         const base64 = await this.fileToBase64(this.paymentFile);
-        const requestId = `HPR-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+        const requestId = `HPR-${Date.now()}-${Math.random()
+          .toString(36)
+          .slice(2, 10)}`;
+
         const payload = {
           ...this.form,
+
           amount: this.expectedAmount,
           expectedFormat: this.expectedFormat,
           expectedAmount: this.expectedAmount,
+
           playerAgeOnTournamentDate: this.playerAgeOnTournamentDate,
           partnerAgeOnTournamentDate: this.partnerAgeOnTournamentDate,
+
           tournament: this.config.name,
           tournamentDates: this.config.dates,
           tournamentDate: TOURNAMENT_DATE,
+
           paymentFileName: this.paymentFile.name,
           paymentFileType: this.paymentFile.type,
           paymentFileBase64: base64,
+
           requestId,
           submittedAt: new Date().toISOString()
         };
+
         const iframeName = "registration-submit-frame";
+
         let iframe = document.getElementById(iframeName);
+
         if (!iframe) {
           iframe = document.createElement("iframe");
-          iframe.name = iframeName; iframe.id = iframeName; iframe.hidden = true;
+          iframe.name = iframeName;
+          iframe.id = iframeName;
+          iframe.hidden = true;
           document.body.appendChild(iframe);
         }
+
         const response = await new Promise((resolve, reject) => {
           listener = (event) => {
-            if (event.source !== iframe.contentWindow || !event.data || event.data.type !== "HPR_REGISTRATION_RESULT" || event.data.requestId !== requestId) return;
+            const responseData = event.data;
+
+            if (
+              !responseData ||
+              typeof responseData !== "object" ||
+              responseData.type !== "HPR_REGISTRATION_RESULT" ||
+              responseData.requestId !== requestId
+            ) {
+              return;
+            }
+
             window.removeEventListener("message", listener);
             clearTimeout(timeoutId);
-            resolve(event.data);
+
+            resolve(responseData);
           };
+
           window.addEventListener("message", listener);
+
           timeoutId = setTimeout(() => {
             window.removeEventListener("message", listener);
-            reject(new Error("The server did not confirm the registration. Please check your internet connection and try again. If you already submitted, contact the organiser before submitting again."));
+
+            reject(
+              new Error(
+                "Registration confirmation was not received. Please contact the organiser before submitting again."
+              )
+            );
           }, 35000);
+
           formElement = document.createElement("form");
           formElement.method = "POST";
           formElement.action = this.config.googleAppsScriptUrl;
           formElement.target = iframeName;
+
           const hidden = document.createElement("input");
-          hidden.type = "hidden"; hidden.name = "payload"; hidden.value = JSON.stringify(payload);
-          formElement.appendChild(hidden); document.body.appendChild(formElement); formElement.submit(); formElement.remove();
+          hidden.type = "hidden";
+          hidden.name = "payload";
+          hidden.value = JSON.stringify(payload);
+
+          formElement.appendChild(hidden);
+          document.body.appendChild(formElement);
+
+          formElement.submit();
+          formElement.remove();
         });
-        if (!response.success) throw new Error(response.message || "The server rejected this registration.");
-        this.message = "Registration received successfully. Your payment is pending organiser verification.";
-        this.messageType = "success";
+
+        if (!response.success) {
+          throw new Error(
+            response.message || "The server rejected this registration."
+          );
+        }
+
+        // Reset the form first.
         this.resetRegistrationForm();
+
+        // Set the success message AFTER reset.
+        this.message =
+          "Your registration for HEER POWER RALLY has been submitted successfully! Your payment is pending organiser verification.";
+
+        this.messageType = "success";
+
+        // Scroll to the success message below the submit button.
+        this.$nextTick(() => {
+          const successElement = this.$el.querySelector(
+            ".registration-message.success"
+          );
+
+          if (successElement) {
+            successElement.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+            });
+          }
+        });
+
       } catch (error) {
         console.error("Registration error:", error);
-        this.showError(error.message || "Registration could not be confirmed. Please contact the organiser before retrying.");
+
+        this.showError(
+          error.message ||
+          "Registration could not be confirmed. Please contact the organiser before retrying."
+        );
+
       } finally {
-        if (listener) window.removeEventListener("message", listener);
-        if (timeoutId) clearTimeout(timeoutId);
-        if (formElement && formElement.parentNode) formElement.remove();
+        if (listener) {
+          window.removeEventListener("message", listener);
+        }
+
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+        }
+
+        if (formElement && formElement.parentNode) {
+          formElement.remove();
+        }
+
         this.submitting = false;
       }
     },
+
     resetRegistrationForm() {
-      this.form = { playerName: "", mobile: "", email: "", dob: "", gender: "", city: "", category: "", format: "", partnerName: "", partnerMobile: "", partnerDob: "", partnerGender: "", amount: "", utr: "", consent: false };
-      this.paymentFile = null; this.fileName = "";
-      const fileInput = document.querySelector('.registration-form input[type="file"]');
-      if (fileInput) fileInput.value = "";
+      this.form = {
+        playerName: "",
+        mobile: "",
+        email: "",
+        dob: "",
+        gender: "",
+        city: "",
+        category: "",
+        format: "",
+        partnerName: "",
+        partnerMobile: "",
+        partnerDob: "",
+        partnerGender: "",
+        amount: "",
+        utr: "",
+        consent: false
+      };
+
+      this.paymentFile = null;
+      this.fileName = "";
+
+      const fileInput = document.querySelector(
+        '.registration-form input[type="file"]'
+      );
+
+      if (fileInput) {
+        fileInput.value = "";
+      }
     },
+
     fileToBase64(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result).split(",")[1]);
-        reader.onerror = () => reject(new Error("Unable to read the payment file."));
+
+        reader.onload = () => {
+          resolve(String(reader.result).split(",")[1]);
+        };
+
+        reader.onerror = () => {
+          reject(new Error("Unable to read the payment file."));
+        };
+
         reader.readAsDataURL(file);
       });
     },
+
     askQuestion(question) {
-      const q = question.toLowerCase(); let answer = "";
-      if (q.includes("date") || q.includes("when")) answer = `The ${this.config.name} tournament is on ${this.config.dates}.`;
-      else if (q.includes("time") || q.includes("timing") || q.includes("hour")) answer = `Tournament timings are ${this.config.eventTimings} on ${this.config.dates}.`;
-      else if (q.includes("categor") || q.includes("event")) answer = "Available events are listed in the Tournament Event dropdown in the registration form. Choose your event there.";
-      else if (q.includes("fee") || q.includes("price") || q.includes("cost")) answer = `Entry fees: Singles ₹${this.config.fees.singles} and Doubles ₹${this.config.fees.doubles}.`;
-      else if (q.includes("register") || q.includes("registration") || q.includes("payment") || q.includes("qr")) answer = "To register, complete the form, pay using the displayed UPI QR code, upload your payment proof (maximum 4 MB), and submit. Your entry is subject to organiser payment verification.";
-      else if (q.includes("venue") || q.includes("location") || q.includes("address") || q.includes("direction") || q.includes("map") || q.includes("reach")) answer = `Venue: ${this.config.venue}. Get directions here: ${this.config.venueMapUrl}`;
-      else if (q.includes("organis") || q.includes("organizer") || q.includes("gurucharan")) answer = `Tournament organiser: ${this.config.organizerName}, +91 ${this.config.organizerMobile}. Coordinator: ${this.config.contactName}, +91 ${this.config.contactMobile}.`;
-      else if (q.includes("contact") || q.includes("phone") || q.includes("call") || q.includes("whatsapp") || q.includes("dipali")) answer = `You can contact ${this.config.organizerName} on +91 ${this.config.organizerMobile}, or ${this.config.contactName} on +91 ${this.config.contactMobile}. WhatsApp: https://wa.me/${this.config.whatsappNumber}`;
-      else answer = `I can help with tournament dates, timings, entry fees, registration, venue and organiser contacts. Venue: ${this.config.venue}. Timings: ${this.config.eventTimings}. Singles: ₹${this.config.fees.singles}; Doubles: ₹${this.config.fees.doubles}.`;
-      this.chatMessages.push(`You asked: ${question}`, answer);
+      const q = question.toLowerCase();
+      let answer = "";
+
+      if (q.includes("date") || q.includes("when")) {
+        answer = `The ${this.config.name} tournament is on ${this.config.dates}.`;
+
+      } else if (
+        q.includes("time") ||
+        q.includes("timing") ||
+        q.includes("hour")
+      ) {
+        answer = `Tournament timings are ${this.config.eventTimings} on ${this.config.dates}.`;
+
+      } else if (
+        q.includes("categor") ||
+        q.includes("event")
+      ) {
+        answer =
+          "Available events are listed in the Tournament Event dropdown in the registration form. Choose your event there.";
+
+      } else if (
+        q.includes("fee") ||
+        q.includes("price") ||
+        q.includes("cost")
+      ) {
+        answer = `Entry fees: Singles ₹${this.config.fees.singles} and Doubles ₹${this.config.fees.doubles}.`;
+
+      } else if (
+        q.includes("register") ||
+        q.includes("registration") ||
+        q.includes("payment") ||
+        q.includes("qr")
+      ) {
+        answer =
+          "To register, complete the form, pay using the displayed UPI QR code, upload your payment proof (maximum 4 MB), and submit. Your entry is subject to organiser payment verification.";
+
+      } else if (
+        q.includes("venue") ||
+        q.includes("location") ||
+        q.includes("address") ||
+        q.includes("direction") ||
+        q.includes("map") ||
+        q.includes("reach")
+      ) {
+        answer = `Venue: ${this.config.venue}. Get directions here: ${this.config.venueMapUrl}`;
+
+      } else if (
+        q.includes("organis") ||
+        q.includes("organizer") ||
+        q.includes("gurucharan")
+      ) {
+        answer = `Tournament organiser: ${this.config.organizerName}, +91 ${this.config.organizerMobile}. Coordinator: ${this.config.contactName}, +91 ${this.config.contactMobile}.`;
+
+      } else if (
+        q.includes("contact") ||
+        q.includes("phone") ||
+        q.includes("call") ||
+        q.includes("whatsapp") ||
+        q.includes("dipali")
+      ) {
+        answer = `You can contact ${this.config.organizerName} on +91 ${this.config.organizerMobile}, or ${this.config.contactName} on +91 ${this.config.contactMobile}. WhatsApp: https://wa.me/${this.config.whatsappNumber}`;
+
+      } else {
+        answer = `I can help with tournament dates, timings, entry fees, registration, venue and organiser contacts. Venue: ${this.config.venue}. Timings: ${this.config.eventTimings}. Singles: ₹${this.config.fees.singles}; Doubles: ₹${this.config.fees.doubles}.`;
+      }
+
+      this.chatMessages.push(
+        `You asked: ${question}`,
+        answer
+      );
     },
-    sendChat() { if (!this.chatInput) return; const question = this.chatInput; this.chatInput = ""; this.askQuestion(question); }
+
+    sendChat() {
+      if (!this.chatInput || !this.chatInput.trim()) return;
+
+      const question = this.chatInput.trim();
+      this.chatInput = "";
+
+      this.askQuestion(question);
+    }
   }
 };
 </script>

@@ -2776,3 +2776,28 @@ textarea:focus-visible {
         font-size: 15px;
     }
 }
+
+.registration-message {
+    margin-top: 18px;
+    padding: 16px 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.registration-message.success {
+    color: #176b36;
+    background: #e8f8ee;
+    border: 1px solid #9bd5ae;
+}
+
+.registration-message.error {
+    color: #b42318;
+    background: #fff0f0;
+    border: 1px solid #f1aaaa;
+}
+
+.registration-message p {
+    margin: 6px 0 0;
+}
