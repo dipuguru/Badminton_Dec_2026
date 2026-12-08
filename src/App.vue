@@ -2,21 +2,41 @@
   <div class="site-shell">
 
     <!-- HEADER -->
+
     <header class="topbar">
       <a class="brand" href="#home" aria-label="HEER POWER RALLY home">
         <img :src="publicBase + 'images/logo.png'" class="brand-logo" alt="HEER POWER RALLY" />
       </a>
 
+      <!-- DESKTOP NAVIGATION -->
       <nav class="desktop-nav">
         <a href="#rules">Rules</a>
         <a href="#register">Register</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <a class="nav-cta" href="#register">
+      <a class="nav-cta desktop-cta" href="#register">
         Register Now <span>↗</span>
       </a>
+
+      <!-- MOBILE MENU BUTTON -->
+      <button class="mobile-menu-btn" type="button" @click="mobileMenuOpen = !mobileMenuOpen"
+        :aria-expanded="mobileMenuOpen" aria-label="Toggle navigation menu">
+        <span v-if="!mobileMenuOpen">☰</span>
+        <span v-else>✕</span>
+      </button>
+
+      <!-- MOBILE NAVIGATION -->
+      <nav class="mobile-nav" :class="{ 'mobile-nav-open': mobileMenuOpen }">
+        <a href="#rules" @click="mobileMenuOpen = false">Rules</a>
+        <a href="#register" @click="mobileMenuOpen = false">Register</a>
+        <a href="#contact" @click="mobileMenuOpen = false">Contact</a>
+        <a href="#register" class="mobile-register" @click="mobileMenuOpen = false">
+          Register Now ↗
+        </a>
+      </nav>
     </header>
+
 
     <main>
 
@@ -84,6 +104,8 @@
       </section>
 
       <!-- RULES AND REGULATIONS -->
+
+
       <section id="rules" class="rules-section compact-section">
         <div class="section-wrap">
 
@@ -98,70 +120,116 @@
 
             <article class="rules-card">
               <h3>GAME & MATCH RULES</h3>
-
               <ul class="rules-list">
                 <li><span>✓</span> Mavis 350 shuttlecocks will be used.</li>
                 <li><span>✓</span> Umpire's and management's decision will be final.</li>
-                <li><span>✓</span> Match format: 15 points, best of 3, with extension up to 21.</li>
-                <li><span>✓</span> All participants must carry valid age proof.</li>
-                <li><span>✓</span> Walkover will be given if the player fails to report within 30 minutes after match
-                  announcement.</li>
+                <li><span>✓</span> 15 points, best of 3 games, extension up to 21.</li>
+                <li><span>✓</span> Valid age proof is mandatory.</li>
+                <li><span>✓</span> Walkover after 30 minutes of match announcement.</li>
               </ul>
             </article>
 
             <article class="rules-card">
               <h3>PARTICIPATION & PAYMENT</h3>
-
               <ul class="rules-list">
-                <li><span>✓</span> Minimum 12+ confirmed entries required for 30% declared cash prize.</li>
-                <li><span>✓</span> Following age criteria is mandatory.</li>
-                <li><span>✓</span> Only ONLINE / UPI payments will be accepted.</li>
-                <li><span>✓</span> Spot entries and cash payments are NOT ALLOWED.</li>
-                <li><span>✓</span> Only paid entries will be considered in the draw.</li>
+                <li><span>✓</span> Age criteria must be followed.</li>
+                <li><span>✓</span> Online / UPI payments only.</li>
+                <li><span>✓</span> No spot entries or cash payments.</li>
+                <li><span>✓</span> Only paid entries qualify for the draw.</li>
               </ul>
             </article>
 
           </div>
 
+          <!-- PRIZES -->
+          <div class="doubles-rules">
+            <div class="doubles-rules-heading">
+              <span class="section-kicker">REWARDS & RECOGNITION</span>
+              <h3>🏆 PRIZES & <span>CASH PRIZES</span></h3>
+              <p>Trophies for all Winners & Runners-up.</p>
+            </div>
+
+            <div class="doubles-rule-grid">
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">₹3,000</span>
+                <div>
+                  <b>SINGLES WINNER</b>
+                </div>
+              </div>
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">₹1,500</span>
+                <div>
+                  <b>SINGLES RUNNER-UP</b>
+                </div>
+              </div>
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">₹4,500</span>
+                <div>
+                  <b>DOUBLES WINNERS</b>
+                </div>
+              </div>
+
+              <div class="doubles-rule-card">
+                <span class="rule-age">₹2,000</span>
+                <div>
+                  <b>DOUBLES RUNNERS-UP</b>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="prize-eligibility">
+              <h4>CASH PRIZE BASED ON CONFIRMED ENTRIES</h4>
+              <div class="prize-eligibility-grid">
+                <div><strong>16+ ENTRIES</strong><b>100%</b></div>
+                <div><strong>12–15 ENTRIES</strong><b>50%</b></div>
+                <div><strong>9–11 ENTRIES</strong><b>25%</b></div>
+              </div>
+              <p>Prize eligibility is calculated separately for each category.</p>
+            </div>
+          </div>
+
+          <!-- JUNIOR DOUBLES AGE RULES -->
           <div class="doubles-rules">
             <div class="doubles-rules-heading">
               <span class="section-kicker">JUNIOR TOURNAMENT</span>
               <h3>DOUBLES <span>AGE RULES</span></h3>
-              <p>Players can participate in their respective age group or a younger age group.</p>
+              <p>Players can participate in their respective or a younger age group.</p>
             </div>
 
             <div class="doubles-rule-grid">
+
               <div class="doubles-rule-card">
                 <span class="rule-age">U13</span>
-                <div>
-                  <b>UNDER 13 DOUBLES</b>
-                  <p>Players must be U13 or below.</p>
+                <div><b>UNDER 13</b>
+                  <p>U13 or below.</p>
                 </div>
               </div>
 
               <div class="doubles-rule-card">
                 <span class="rule-age">U15</span>
-                <div>
-                  <b>UNDER 15 DOUBLES</b>
-                  <p>Players must be U15 or below.</p>
+                <div><b>UNDER 15</b>
+                  <p>U15 or below.</p>
                 </div>
               </div>
 
               <div class="doubles-rule-card">
                 <span class="rule-age">U17</span>
-                <div>
-                  <b>UNDER 17 DOUBLES</b>
-                  <p>Players must be U17 or below.</p>
+                <div><b>UNDER 17</b>
+                  <p>U17 or below.</p>
                 </div>
               </div>
 
               <div class="doubles-rule-card">
                 <span class="rule-age">U19</span>
-                <div>
-                  <b>UNDER 19 DOUBLES</b>
-                  <p>Players must be U19 or below.</p>
+                <div><b>UNDER 19</b>
+                  <p>U19 or below.</p>
                 </div>
               </div>
+
             </div>
           </div>
 
@@ -604,7 +672,7 @@ export default {
   data() {
     return {
       config: tournamentConfig,
-
+      mobileMenuOpen: false,
       juniorSinglesAges: ["U9", "U11", "U13", "U15", "U17", "U19"],
       juniorDoublesAges: ["U13", "U15", "U17", "U19"],
       openEvents: ["MS", "WS", "MD", "WD", "XD"],

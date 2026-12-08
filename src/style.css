@@ -2801,3 +2801,259 @@ textarea:focus-visible {
 .registration-message p {
     margin: 6px 0 0;
 }
+
+/* COMPACT RULES & PRIZES */
+.rules-section .section-wrap {
+    max-width: 1150px;
+}
+
+.rules-section .rules-grid {
+    gap: 18px;
+}
+
+.rules-section .rules-card {
+    padding: 22px;
+}
+
+.rules-section .rules-card h3 {
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.rules-section .rules-list {
+    gap: 11px;
+}
+
+.rules-section .rules-list li {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.rules-section .doubles-rules {
+    padding: 22px;
+    margin-top: 18px;
+}
+
+.rules-section .doubles-rules-heading h3 {
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+.rules-section .doubles-rules-heading p {
+    font-size: 16px;
+}
+
+.rules-section .doubles-rule-grid {
+    gap: 12px;
+}
+
+.rules-section .doubles-rule-card {
+    padding: 14px;
+    min-height: 65px;
+}
+
+.rules-section .rule-age {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.rules-section .doubles-rule-card b {
+    font-size: 15px;
+}
+
+.rules-section .doubles-rule-card p {
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+/* CASH PRIZE ELIGIBILITY */
+.prize-eligibility {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 12px;
+    background: rgba(245, 181, 27, 0.08);
+    border: 1px solid rgba(245, 181, 27, 0.3);
+}
+
+.prize-eligibility h4 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.prize-eligibility-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.prize-eligibility-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px 8px;
+    text-align: center;
+    border-radius: 9px;
+    background: rgba(245, 181, 27, 0.1);
+}
+
+.prize-eligibility-grid strong {
+    font-size: 14px;
+}
+
+.prize-eligibility-grid b {
+    font-size: 25px;
+    color: #f5b51b;
+}
+
+.prize-eligibility>p {
+    font-size: 14px;
+    margin: 12px 0 0;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .rules-section .rules-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .rules-section .rules-card,
+    .rules-section .doubles-rules {
+        padding: 17px;
+    }
+
+    .rules-section .rules-card h3 {
+        font-size: 19px;
+    }
+
+    .rules-section .rules-list li {
+        font-size: 16px;
+    }
+
+    .rules-section .doubles-rules-heading h3 {
+        font-size: 21px;
+    }
+
+    .rules-section .doubles-rule-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .rules-section .doubles-rule-card {
+        padding: 12px 9px;
+    }
+
+    .rules-section .rule-age {
+        font-size: 17px;
+    }
+
+    .rules-section .doubles-rule-card b {
+        font-size: 13px;
+    }
+
+    .rules-section .doubles-rule-card p {
+        font-size: 14px;
+    }
+
+    .prize-eligibility {
+        padding: 12px;
+    }
+
+    .prize-eligibility h4 {
+        font-size: 15px;
+    }
+
+    .prize-eligibility-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .prize-eligibility-grid div {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 12px;
+    }
+
+    .prize-eligibility-grid b {
+        font-size: 22px;
+    }
+}
+
+/* MOBILE NAVIGATION */
+.mobile-menu-btn,
+.mobile-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .desktop-nav,
+    .desktop-cta {
+        display: none !important;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid rgba(245, 181, 27, 0.5);
+        border-radius: 8px;
+        background: #0b1b2d;
+        color: #f5b51b;
+        font-size: 27px;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .mobile-nav {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 12px 18px 18px;
+        gap: 5px;
+        background: #06101e;
+        border-top: 1px solid rgba(245, 181, 27, 0.25);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.25s ease;
+    }
+
+    .mobile-nav.mobile-nav-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .mobile-nav a {
+        display: block;
+        padding: 13px 12px;
+        color: #ffffff;
+        font-size: 17px;
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 6px;
+    }
+
+    .mobile-nav a:hover {
+        color: #f5b51b;
+        background: rgba(245, 181, 27, 0.08);
+    }
+
+    .mobile-nav .mobile-register {
+        margin-top: 8px;
+        text-align: center;
+        color: #06101e;
+        background: #f5b51b;
+    }
+}
