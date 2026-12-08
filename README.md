@@ -84,3 +84,17 @@ A screenshot is only proof submitted by the player; it is not proof that the mon
 - Directions: https://www.google.com/maps/search/?api=1&query=In%20front%20of%20Golden%20Winds%20Society%2C%20near%20DY%20Patil%20College%2C%20Lohegaon%2C%20Pune%2C%20Maharashtra%20411047
 
 The website contact section and chatbot use these details. Existing registration, payment, QR, and Google Sheets integration settings are retained.
+
+## 6. Install as a mobile app (PWA)
+The project includes a Progressive Web App manifest, app icons, and a service worker.
+
+1. Install dependencies with `npm ci` (or `npm install`).
+2. Run `npm run build` to verify the production build.
+3. Commit and push the changes to the `main` branch.
+4. GitHub Actions builds the Vue app and deploys the `dist/` folder to GitHub Pages.
+5. After the deployment finishes, open `https://dipuguru.github.io/Badminton_Dec_2026/` in Chrome on Android and choose **Install app** or **Add to Home screen** from the browser menu.
+6. On iPhone, open the same URL in Safari, tap **Share**, then **Add to Home Screen**.
+
+The PWA uses the existing Vue application and registration backend. The service worker caches the app shell and same-origin static files for repeat visits/offline viewing; submitting a registration still requires an internet connection.
+
+If you change the service worker's caching behavior in the future, increment `CACHE_NAME` in `public/service-worker.js` so installed copies receive the new cache version.

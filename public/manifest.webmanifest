@@ -1,0 +1,26 @@
+{
+  "id": "/Badminton_Dec_2026/",
+  "name": "HEER POWER RALLY",
+  "short_name": "HEER RALLY",
+  "description": "HEER POWER RALLY badminton tournament registration and updates.",
+  "start_url": "/Badminton_Dec_2026/",
+  "scope": "/Badminton_Dec_2026/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080711",
+  "theme_color": "#080711",
+  "icons": [
+    {
+      "src": "/Badminton_Dec_2026/images/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/Badminton_Dec_2026/images/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
