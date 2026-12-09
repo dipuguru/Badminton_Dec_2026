@@ -18,5 +18,5 @@ export const tournamentConfig = {
   organizerMobile: "8237225640",
   contactName: "Dipali",
   contactMobile: "8208762130",
-  registrationNote: "Entry is confirmed only after the organiser verifies the payment."
+  registrationNote: "please join the whatsapp group: https://chat.whatsapp.com/DJymuYwrGymJnLvb6txLGE"
 };
