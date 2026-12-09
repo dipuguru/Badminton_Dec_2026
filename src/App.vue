@@ -1287,7 +1287,7 @@ export default {
 
         // Set the success message AFTER reset.
         this.message =
-          "Your registration for HEER POWER RALLY has been submitted successfully! Your payment is pending organiser verification.";
+          "Your registration for HEER POWER RALLY has been submitted successfully! join whatsapp group https://chat.whatsapp.com/DJymuYwrGymJnLvb6txLGE";
 
         this.messageType = "success";
 
